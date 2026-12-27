@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u6GiRV/7Qs+xDDP4Pe+Q2F04oMSSpJfa8s3ut8E91VY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>The price map: what money buys in 205 countries | Parity</title>
+<meta name="description" content="A world map shaded by price level: what the same basket of everyday goods costs in 205 countries, with the United States at 100. Built from World Bank PPP factors and the ECB reference rates. No sign-up, no key." />
+<meta name="theme-color" content="#0e1109" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230e1109'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f3a93a'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/fonts-site.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/learn.css" />
+<link rel="stylesheet" href="assets/css/map.css" />
+<link rel="stylesheet" href="assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="./">Calculator</a>
+    <a href="map.html" aria-current="page">Map</a>
+    <a href="compare.html">Compare</a>
+        <a href="tools.html">Tools</a>
+    <a href="learn/">Learn</a>
+    <a href="learn/quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">The map &middot; <span data-count>205</span> countries</span>
+    <h1>Where the money <em>goes further.</em></h1>
+    <p class="lede">One basket of everyday goods, priced in every country it can be priced in. The United States sits at 100. Below that the country is cheaper than America, above it dearer. Pick a country to read its numbers.</p>
+  </section>
+
+  <section class="map-shell">
+    <div class="map-bar">
+      <label class="map-pick">
+        <span>Country</span>
+        <select data-country-select></select>
+      </label>
+      <div class="map-legend" aria-hidden="true">
+        <span class="legend-cap">cheaper</span>
+        <div class="legend-bar"></div>
+        <span class="legend-cap">dearer</span>
+        <div class="legend-ticks">
+          <span>25</span><span>50</span><span>100</span><span>150</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-frame">
+      <svg class="world" viewBox="0 0 1000 420" role="img" aria-label="World map, each country shaded by its price level against the United States at 100. Dark green is cheaper, cream is level with the United States, amber is dearer. Capital cities are marked." data-world></svg>
+    </div>
+
+    <div class="map-readout" data-readout aria-live="polite">
+      <p class="readout-hint">Choose a country above, or point at one on the map.</p>
+    </div>
+
+    <div class="map-chart">
+      <p class="chart-kicker">Bank rate against PPP rate, every year the data covers</p>
+      <div data-gap-chart></div>
+    </div>
+
+    <p class="map-note">Price level is the PPP conversion factor divided by the market exchange rate, with the United States at 100. The rate is the one the calculator uses, so a country here and the same country in the calculator agree. Where the bundled rate table has no entry for a currency, the World Bank&#8217;s official rate for the same year stands in, and the readout says which was used. A country with no factor for the year, no rate, or an official rate that is not a usable market rate is left unshaded rather than shaded with a figure that would mislead.</p>
+  </section>
+
+  <section class="map-notes">
+    <h2>How to read it</h2>
+    <p>The shading is not income and not wealth. It is one price comparison: how many dollars the same list of household purchases costs in each country, once both are expressed in the same currency. A country can be poor and still dear if it imports most of what it consumes, and a rich country can sit near the middle.</p>
+    <p>The dark green band is where a salary goes furthest on everyday prices. The amber band is where it goes least far. The capitals are marked as points of reference, not as the only places the numbers apply: the factor is national, so a capital and a village in the same country share it.</p>
+    <p class="map-note">Every country on the map has its own page with its factor, its market rate and the gap between them: <a href="country/">all 199, cheapest first</a>.</p>
+    <p class="map-source">Prices: World Bank PPP conversion factors, private consumption, latest year. Rates: ECB reference rates bundled with the page, with World Bank official exchange rates as the fallback. Borders and capital points: Natural Earth, public domain.</p>
+  </section>
+
+  <nav class="pager" aria-label="Learn">
+    <a class="next" href="learn/">Start the chapters <span aria-hidden="true">&rarr;</span></a>
+  </nav>
+</main>
+
+<footer class="wrap learn-foot">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <a href="./">Back to the calculator</a>
+</footer>
+
+<script type="module" src="assets/js/map.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u6GiRV/7Qs+xDDP4Pe+Q2F04oMSSpJfa8s3ut8E91VY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>Why is the bank rate so far from prices? | Parity</title>
+<meta name="description" content="Chapter two of the Parity course. Send an amount through the bank and through the shops, see two different answers, and learn why both are correct." />
+<meta name="theme-color" content="#080a0d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080a0d'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f7b955'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../assets/css/fonts-site.css" />
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="stylesheet" href="../assets/css/learn.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<link rel="stylesheet" href="../assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="../assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="../">Calculator</a>
+    <a href="../map.html">Map</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../tools.html">Tools</a>
+    <a href="./" aria-current="page">Learn</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">Question <b>02</b> &middot; answer it first</span>
+    <h1>Why is the bank rate so far from prices?</h1>
+    <p class="lede">Send the same amount two ways: once through a bank, once through the shops. Both answers are right. They answer different questions, and this is where most confusion about living costs starts.</p>
+  </section>
+
+  <section class="lab" data-lab="gap">
+    <p class="lab-kicker">Your turn &middot; change the countries</p>
+    <h2 class="lab-q">Send it, or spend it there. What is it worth?</h2>
+    <div class="lab-fields">
+      <label class="lab-field">
+        <span>Amount</span>
+        <span class="lab-input"><input type="text" inputmode="decimal" value="100000" data-gap-amount aria-label="Amount to convert" /></span>
+      </label>
+      <label class="lab-field">
+        <span>From</span>
+        <select data-gap-from aria-label="Country you have the money in"></select>
+      </label>
+      <label class="lab-field">
+        <span>To</span>
+        <select data-gap-to aria-label="Country you would spend it in"></select>
+      </label>
+    </div>
+    <div class="lab-out">
+      <div>
+        <span>At the bank's rate</span>
+        <b class="is-bank" data-gap-bank>&mdash;</b>
+      </div>
+      <div>
+        <span>What it buys there</span>
+        <b class="is-buy" data-gap-buy>&mdash;</b>
+      </div>
+    </div>
+    <span class="gap is-even" data-gap-pill>&mdash;</span>
+    <p class="lab-note" data-gap-note></p>
+  </section>
+
+  <div class="prose">
+    <p class="after-lab">You just produced two correct answers to two different questions. The first is what a bank or card hands you for the money. The second is what the same money buys where you would actually spend it. Neither is wrong, and using the first to answer the second is the mistake this chapter exists to prevent.</p>
+  </div>
+
+  <figure class="anim-frame">
+    <svg viewBox="0 0 960 300" role="img" aria-label="A chart of rupees per dollar from 2015 to 2025. The market rate line sits between about 64 and 93, the PPP rate line stays near 20, and the shaded band between them is the gap.">
+      <g stroke="#1e252e" stroke-width="1">
+        <line x1="90" y1="40" x2="880" y2="40" />
+        <line x1="90" y1="140" x2="880" y2="140" />
+        <line x1="90" y1="240" x2="880" y2="240" />
+      </g>
+      <g fill="#7f8a9b" font-size="11" text-anchor="end">
+        <text x="78" y="44">100</text>
+        <text x="78" y="144">50</text>
+        <text x="78" y="244">0</text>
+      </g>
+
+      <polygon class="cg-gap" fill="rgba(247,185,85,0.10)" points="90,111.7 169,107 248,109.8 327,103.2 406,99.2 485,91.8 564,92.2 643,82.8 722,74.8 801,72.7 880,54.2 880,200.3 801,200.6 722,200.8 643,201.2 564,202 485,202.8 406,203.4 327,204.4 248,205.8 169,207 90,208.2" />
+
+      <polyline class="cg-line" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="90,111.7 169,107 248,109.8 327,103.2 406,99.2 485,91.8 564,92.2 643,82.8 722,74.8 801,72.7 880,54.2" />
+      <polyline class="cg-line" fill="none" stroke="#f7b955" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="90,208.2 169,207 248,205.8 327,204.4 406,203.4 485,202.8 564,202 643,201.2 722,200.8 801,200.6 880,200.3" />
+
+      <g class="cg-callout">
+        <text x="884" y="50" fill="#5eead4" font-size="12" font-weight="600" text-anchor="end">bank rate 92.89</text>
+        <text x="884" y="196" fill="#f7b955" font-size="12" font-weight="600" text-anchor="end">PPP rate 19.84</text>
+        <text x="470" y="160" fill="#98a2b3" font-size="12" text-anchor="middle">the gap</text>
+      </g>
+
+      <g fill="#7f8a9b" font-size="11" text-anchor="middle">
+        <text x="90" y="262">2015</text>
+        <text x="485" y="262">2020</text>
+        <text x="880" y="262">2025</text>
+      </g>
+      <text x="90" y="26" fill="#98a2b3" font-size="12">Rupees per US dollar, India</text>
+    </svg>
+    <figcaption class="anim-caption">Indicative. The amber line is India's World Bank PPP factor each year, the mint line the rupee's market rate. They are not supposed to meet.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>What actually moves a currency</h2>
+    <p>A currency is bought and sold like anything else, and its price moves with supply and demand. Demand comes from people who need the currency: importers paying suppliers, investors buying local assets, tourists, banks settling trades.</p>
+    <p>Interest rates pull hardest in the short run. If a country pays more to hold its deposits, money moves in to earn that rate, and the currency strengthens. Trade balances matter over longer stretches. So does confidence, and sometimes so does panic. None of those forces consults a price list.</p>
+
+    <h2>Why prices and rates drift apart</h2>
+    <p>If the exchange rate were set by prices alone, parity would hold by definition. It does not, for three ordinary reasons:</p>
+    <ul>
+      <li><strong>Most of the basket cannot travel.</strong> Rent, haircuts, taxis, a dentist, a school: these are made locally at local cost, so their prices do not compete across borders at all.</li>
+      <li><strong>Poorer countries have cheaper labour.</strong> Services are labour, so a country with lower wages has lower service prices, and that shows up as a lower price level. This is the Balassa&ndash;Samuelson effect.</li>
+      <li><strong>Capital flows ignore shopping.</strong> A wave of investment into a country can lift its currency well above what its shop prices justify, and it can stay there for years.</li>
+    </ul>
+
+    <div class="keyidea">
+      <span>How to read the gap</span>
+      Divide the PPP rate into the market rate and you get buying power. For India and the United States in 2025: <span class="mono">92.89 &divide; 19.84 &asymp; 4.7</span>. Money buys about 4.7 times more in India than the bank rate suggests.
+    </div>
+
+    <h2>Which number to use, and when</h2>
+    <p>Use the <strong>market rate</strong> for money that crosses a border: a transfer, a card payment, a purchase priced abroad. Use the <strong>PPP rate</strong> for money spent where you live: a salary, a budget, a decision to move. If you ever find yourself converting a local salary at the market rate to judge how good the life is, you have made the mistake this chapter is about.</p>
+
+    <div class="check" data-answer="2">
+      <p class="check-q">Which of these is the main reason a country's prices can stay much lower than its exchange rate implies?</p>
+      <div class="check-options">
+        <button type="button" class="check-opt">Its government fixes the exchange rate</button>
+        <button type="button" class="check-opt">Its currency is not traded internationally</button>
+        <button type="button" class="check-opt">Most of what households buy is made locally with local wages</button>
+      </div>
+      <p class="check-why" hidden>Exactly. Services and rent dominate a household budget, and they are priced by local wages and local rents, so they never converge to a world price the way a phone does.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Chapter navigation">
+    <a href="what-is-ppp.html">
+      <span>Question 01</span>
+      <b>&larr; What does the same basket cost in two countries?</b>
+    </a>
+    <a class="next" href="price-levels.html">
+      <span>Question 03</span>
+      <b>Which countries are actually cheap? &rarr;</b>
+    </a>
+  </nav>
+</main>
+
+<footer class="wrap">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <span><a href="../">Back to the calculator</a></span>
+</footer>
+
+<script type="module" src="../assets/js/learn.js"></script>
+<script type="module" src="../assets/js/learn-lab.js"></script>
+</body>
+</html>

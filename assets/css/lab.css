@@ -1,0 +1,273 @@
+/* Parity — the hands-on labs on the Learn pages.
+   Each chapter opens with one of these: the question, the two or three controls
+   that answer it, and the answer itself. The reader does the work before the
+   prose explains it. Loaded after learn.css. */
+
+.lab {
+  margin: 30px 0 10px;
+  padding: 26px 26px 22px;
+  border: 1px solid rgba(247, 185, 85, 0.28);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(247, 185, 85, 0.06), transparent 45%),
+    var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.lab-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.lab-kicker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--amber);
+}
+
+.lab-q {
+  margin-top: 10px;
+  font-size: clamp(20px, 2.6vw, 26px);
+  letter-spacing: -0.02em;
+  max-width: 34ch;
+}
+
+.lab-fields {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.lab-field {
+  display: grid;
+  gap: 6px;
+}
+
+.lab-field > span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.lab-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 52px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  transition: border-color 0.16s ease;
+}
+
+.lab-input:focus-within {
+  border-color: var(--amber);
+}
+
+.lab-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+}
+
+.lab-input input:focus {
+  outline: none;
+}
+
+.lab-unit {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.lab select {
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  width: 100%;
+}
+
+.lab-out {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.lab-out > div {
+  display: grid;
+  gap: 4px;
+}
+
+.lab-out span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.lab-out b {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-out b.is-bank {
+  color: var(--muted);
+}
+
+.lab-out b.is-buy {
+  color: var(--mint);
+}
+
+.lab-note {
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  min-height: 2.6em;
+}
+
+.lab .gap {
+  margin-top: 4px;
+}
+
+/* the guess slider on the hub */
+.lab-slider {
+  width: 100%;
+  margin: 22px 0 6px;
+  accent-color: var(--amber);
+}
+
+.lab-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-answer {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.lab-answer[hidden] {
+  display: none;
+}
+
+.lab-answer .big {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--mint);
+}
+
+.lab-answer p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.lab-btn {
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: 99px;
+  border: 1px solid var(--amber);
+  background: var(--amber);
+  color: #080a0d;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.lab-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* the price-level bar */
+.level-track {
+  margin-top: 16px;
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.level-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: var(--mint);
+  transition: width 0.5s cubic-bezier(0.3, 0, 0.2, 1), background 0.3s ease;
+}
+
+/* the bridge between the lab and the prose */
+.after-lab {
+  margin-top: 26px;
+  font-size: 17px;
+  color: #dbe1ea;
+}
+
+/* the scale figure is a picture, not a chart: scale it down whole on a phone
+   rather than making the reader scroll to see the right-hand pan */
+@media (max-width: 720px) {
+  .anim-frame.is-scale {
+    overflow: hidden;
+  }
+
+  .anim-frame.is-scale svg {
+    min-width: 0;
+  }
+
+  .anim-frame.is-scale .ps-pan-l text:last-of-type,
+  .anim-frame.is-scale .ps-pan-r text:last-of-type {
+    display: none;
+  }
+
+  .anim-frame.is-scale .ps-basket text {
+    font-size: 16px;
+  }
+
+  .anim-frame.is-scale .ps-pan-l text,
+  .anim-frame.is-scale .ps-pan-r text {
+    font-size: 26px;
+  }
+
+  .lab {
+    padding: 18px;
+  }
+
+  .lab-input {
+    height: 48px;
+  }
+
+  .lab-out b {
+    font-size: 22px;
+  }
+}

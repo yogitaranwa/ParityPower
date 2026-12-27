@@ -1,0 +1,407 @@
+/* Parity — the price map. Sits on top of the Learn skin: same ink ground, same
+   serif, same mono labels. The map itself is the only new thing. */
+
+.map-shell {
+  margin: 34px 0 0;
+}
+
+.map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(246, 239, 224, 0.14);
+}
+
+.map-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 260px;
+}
+
+.map-pick span {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+}
+
+.map-pick select {
+  appearance: none;
+  background: var(--ink-2, #151910);
+  color: var(--cream, #f6efe0);
+  border: 1px solid rgba(246, 239, 224, 0.22);
+  border-radius: 0;
+  padding: 11px 34px 11px 13px;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 15px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--mute, #a79d87) 50%),
+    linear-gradient(135deg, var(--mute, #a79d87) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.map-pick select:focus-visible {
+  outline: 2px solid var(--amber, #f3a93a);
+  outline-offset: 2px;
+}
+
+.map-legend {
+  display: grid;
+  grid-template-columns: auto 220px auto;
+  grid-template-rows: auto auto;
+  gap: 6px 10px;
+  align-items: center;
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+}
+
+.legend-bar {
+  height: 9px;
+  background: linear-gradient(90deg, #14483b 0%, #2f7a63 18%, #7fe3c6 38%, #f6efe0 58%, #e8c07a 76%, #c9701a 100%);
+}
+
+.legend-ticks {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: 0.06em;
+}
+
+.map-frame {
+  margin-top: 18px;
+  border: 1px solid rgba(246, 239, 224, 0.14);
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(127, 227, 198, 0.07), transparent 60%),
+    var(--ink-2, #151910);
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.world {
+  display: block;
+  width: 100%;
+  min-width: 700px;
+  height: auto;
+}
+
+.world path {
+  stroke: rgba(14, 17, 9, 0.55);
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.12s ease;
+}
+
+.world path:hover,
+.world path.is-on {
+  stroke: var(--cream, #f6efe0);
+  stroke-width: 1.6;
+}
+
+.world circle {
+  fill: rgba(14, 17, 9, 0.55);
+  pointer-events: none;
+}
+
+.world circle.is-on {
+  fill: var(--ink, #0e1109);
+  stroke: var(--cream, #f6efe0);
+  stroke-width: 1.2;
+}
+
+.map-readout {
+  border: 1px solid rgba(246, 239, 224, 0.14);
+  border-top: 0;
+  padding: 22px 24px 24px;
+  background: var(--ink-2, #151910);
+  min-height: 148px;
+}
+
+.readout-hint {
+  color: var(--mute, #a79d87);
+  font-size: 15px;
+  margin: 0;
+}
+
+.readout-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: baseline;
+}
+
+.readout-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--cream, #f6efe0);
+  margin: 0;
+}
+
+.readout-capital {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+}
+
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px 26px;
+  margin: 20px 0 0;
+}
+
+.readout-cell dt {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+  margin-bottom: 4px;
+}
+
+.readout-cell dd {
+  margin: 0;
+  font-size: 20px;
+  color: var(--cream, #f6efe0);
+}
+
+.readout-cell dd em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--mute, #a79d87);
+}
+
+.readout-line {
+  margin: 18px 0 0;
+  font-size: 16px;
+  color: var(--cream-2, #ded4c0);
+  max-width: 62ch;
+}
+
+.readout-line b {
+  color: var(--mint, #7fe3c6);
+  font-weight: 600;
+}
+
+.map-chart {
+  margin-top: 22px;
+  border: 1px solid rgba(246, 239, 224, 0.14);
+  background: var(--ink-2, #151910);
+  padding: 18px 20px 16px;
+  overflow-x: auto;
+}
+
+.chart-kicker {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+  margin: 0 0 10px;
+}
+
+.map-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+
+.chart-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mute, #a79d87);
+  max-width: 74ch;
+}
+
+.map-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mute, #a79d87);
+  max-width: 74ch;
+}
+
+.map-notes {
+  margin: 44px 0 0;
+  padding-top: 26px;
+  border-top: 1px solid rgba(246, 239, 224, 0.14);
+  max-width: 74ch;
+}
+
+.map-notes h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+  margin: 0 0 12px;
+  color: var(--cream, #f6efe0);
+}
+
+.map-notes p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--cream-2, #ded4c0);
+  margin: 0 0 14px;
+}
+
+.map-source {
+  font-size: 13px !important;
+  color: var(--mute, #a79d87) !important;
+}
+
+@media (max-width: 720px) {
+  .map-legend {
+    grid-template-columns: auto 1fr auto;
+    width: 100%;
+  }
+
+  .legend-bar {
+    width: auto;
+  }
+
+  .legend-ticks {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+
+  .world {
+    min-width: 0;
+  }
+
+  .map-readout {
+    padding: 18px 16px 20px;
+  }
+
+  .readout-name {
+    font-size: 24px;
+  }
+
+  .map-pick {
+    min-width: 100%;
+  }
+}
+
+/* ---------- the map shading itself in ---------- */
+/* The shading arrives from west to east once the data is in, each country a
+   moment after the one to its left, with the capitals settling just behind it.
+   The legend carries a marker that keeps walking the same ramp, so the scale
+   and the map are read as one thing. Nothing here is a style attribute: the
+   twelve steps are classes, so a style-src 'self' policy holds. */
+
+.mp {
+  animation: map-paint 1.8s cubic-bezier(0.33, 0, 0.2, 1) both;
+}
+
+@keyframes map-paint {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.mp0 { animation-delay: 0s; }
+.mp1 { animation-delay: 0.11s; }
+.mp2 { animation-delay: 0.22s; }
+.mp3 { animation-delay: 0.33s; }
+.mp4 { animation-delay: 0.44s; }
+.mp5 { animation-delay: 0.55s; }
+.mp6 { animation-delay: 0.66s; }
+.mp7 { animation-delay: 0.77s; }
+.mp8 { animation-delay: 0.88s; }
+.mp9 { animation-delay: 0.99s; }
+.mp10 { animation-delay: 1.1s; }
+.mp11 { animation-delay: 1.21s; }
+
+.cap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-cap 1.6s ease both;
+}
+
+@keyframes map-cap {
+  0% { opacity: 0; transform: scale(0.3); }
+  55% { opacity: 1; transform: scale(1.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.cap0 { animation-delay: 0.24s; }
+.cap1 { animation-delay: 0.35s; }
+.cap2 { animation-delay: 0.46s; }
+.cap3 { animation-delay: 0.57s; }
+.cap4 { animation-delay: 0.68s; }
+.cap5 { animation-delay: 0.79s; }
+.cap6 { animation-delay: 0.9s; }
+.cap7 { animation-delay: 1.01s; }
+.cap8 { animation-delay: 1.12s; }
+.cap9 { animation-delay: 1.23s; }
+.cap10 { animation-delay: 1.34s; }
+.cap11 { animation-delay: 1.45s; }
+
+/* The legend marker: a thin ink tick walking the ramp, cheaper to dearer, so
+   the colour bar keeps saying what it is for after the map has settled. */
+.legend-bar {
+  position: relative;
+}
+
+.legend-bar::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 0;
+  width: 2px;
+  background: var(--cream, #f6efe0);
+  box-shadow: 0 0 0 1px rgba(14, 17, 9, 0.55);
+  animation: legend-walk 11s cubic-bezier(0.42, 0, 0.3, 1) infinite;
+}
+
+@keyframes legend-walk {
+  0% { left: 0; opacity: 0; }
+  6% { opacity: 1; }
+  46%, 54% { left: calc(100% - 2px); opacity: 1; }
+  62% { opacity: 0; }
+  100% { left: 0; opacity: 0; }
+}
+
+/* A country's numbers settle when they arrive, so a hover reads as a new
+   reading rather than a redraw. */
+.readout-cell,
+.readout-line {
+  animation: readout-rise 0.34s ease both;
+}
+
+.readout-cell:nth-child(2) { animation-delay: 0.05s; }
+.readout-cell:nth-child(3) { animation-delay: 0.1s; }
+.readout-cell:nth-child(4) { animation-delay: 0.15s; }
+.readout-line { animation-delay: 0.16s; }
+
+@keyframes readout-rise {
+  0% { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp,
+  .cap,
+  .readout-cell,
+  .readout-line {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .legend-bar::after {
+    animation: none !important;
+    left: 50%;
+    opacity: 1;
+  }
+}

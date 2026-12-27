@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u6GiRV/7Qs+xDDP4Pe+Q2F04oMSSpJfa8s3ut8E91VY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>What does the same basket cost in two countries? | Parity</title>
+<meta name="description" content="Chapter one of the Parity course. Price five everyday things in two countries yourself, get the exchange rate prices imply, and see why it is nowhere near the bank's rate." />
+<meta name="theme-color" content="#080a0d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080a0d'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f7b955'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../assets/css/fonts-site.css" />
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="stylesheet" href="../assets/css/learn.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<link rel="stylesheet" href="../assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="../assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="../">Calculator</a>
+    <a href="../map.html">Map</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../tools.html">Tools</a>
+    <a href="./" aria-current="page">Learn</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">Question <b>01</b> &middot; answer it first</span>
+    <h1>What does the same basket cost in two countries?</h1>
+    <p class="lede">You do not need the explanation to answer this. Price five everyday things in both places, and the rate falls out of the two totals.</p>
+  </section>
+
+  <section class="lab" data-lab="basket">
+    <p class="lab-kicker">Your turn &middot; 30 seconds</p>
+    <h2 class="lab-q">Put a price on the same basket in both countries.</h2>
+    <div class="lab-fields">
+      <label class="lab-field">
+        <span>Basket in India</span>
+        <span class="lab-input"><span class="lab-unit">&#8377;</span><input type="text" inputmode="decimal" value="2400" data-basket-local aria-label="Basket price in rupees" /></span>
+      </label>
+      <label class="lab-field">
+        <span>Same basket in the United States</span>
+        <span class="lab-input"><span class="lab-unit">$</span><input type="text" inputmode="decimal" value="42" data-basket-us aria-label="Basket price in dollars" /></span>
+      </label>
+    </div>
+    <div class="lab-out">
+      <div>
+        <span>The rate your prices imply</span>
+        <b data-basket-rate>&mdash;</b>
+      </div>
+      <div>
+        <span>The bank's rate today</span>
+        <b class="is-bank" data-basket-market>&mdash;</b>
+      </div>
+    </div>
+    <p class="lab-note" data-basket-note></p>
+  </section>
+
+  <div class="prose">
+    <p class="after-lab">That first number is the purchasing power parity rate. You just built it out of nothing but two shopping totals, and it disagrees with the bank by a factor of several. Everything else in this chapter is the reason for that disagreement.</p>
+  </div>
+
+  <figure class="anim-frame">
+    <svg viewBox="0 0 960 300" role="img" aria-label="Two identical shopping baskets of goods, one priced at Rs 2,400 in India and one at $42 in the United States, with a dashed line between them labelled same basket.">
+      <line class="bk-rule" x1="480" y1="52" x2="480" y2="250" stroke="#39424f" stroke-width="1.5" stroke-dasharray="6 6" />
+      <rect x="432" y="140" width="96" height="26" rx="13" fill="#10151b" stroke="#39424f" />
+      <text x="480" y="157" text-anchor="middle" fill="#98a2b3" font-size="12">same basket</text>
+
+      <g>
+        <path d="M150 150h190l-22 66h-146z" fill="#161d25" stroke="#5d6b7d" stroke-width="2" stroke-linejoin="round" />
+        <path d="M156 150c6-26 34-38 89-38s83 12 89 38" fill="none" stroke="#5d6b7d" stroke-width="2" />
+        <g class="bk-item ad0">
+          <rect x="176" y="118" width="30" height="34" rx="3" fill="none" stroke="#f7b955" stroke-width="2" />
+          <line x1="176" y1="128" x2="206" y2="128" stroke="#f7b955" stroke-width="2" />
+        </g>
+        <g class="bk-item ad180">
+          <rect x="216" y="112" width="24" height="40" rx="3" fill="none" stroke="#5eead4" stroke-width="2" />
+          <path d="M216 112l12-10 12 10" fill="none" stroke="#5eead4" stroke-width="2" />
+        </g>
+        <g class="bk-item ad360">
+          <rect x="250" y="130" width="34" height="22" rx="3" fill="none" stroke="#98a2b3" stroke-width="2" />
+          <line x1="258" y1="140" x2="276" y2="140" stroke="#98a2b3" stroke-width="2" />
+        </g>
+        <g class="bk-item ad540">
+          <path d="M292 132l18 20M310 132l-18 20" stroke="#f7b955" stroke-width="2" stroke-linecap="round" />
+          <circle cx="291" cy="129" r="3" fill="none" stroke="#f7b955" stroke-width="2" />
+          <circle cx="311" cy="129" r="3" fill="none" stroke="#f7b955" stroke-width="2" />
+        </g>
+        <g class="bk-item ad720">
+          <rect x="318" y="120" width="18" height="32" rx="3" fill="none" stroke="#5eead4" stroke-width="2" />
+        </g>
+        <g class="bk-tag ad1100">
+          <text x="245" y="252" text-anchor="middle" fill="#f3f5f8" font-size="26" font-weight="700">&#8377;2,400</text>
+          <text x="245" y="272" text-anchor="middle" fill="#7f8a9b" font-size="12">prices in India</text>
+        </g>
+      </g>
+
+      <g>
+        <path d="M620 150h190l-22 66h-146z" fill="#161d25" stroke="#5d6b7d" stroke-width="2" stroke-linejoin="round" />
+        <path d="M626 150c6-26 34-38 89-38s83 12 89 38" fill="none" stroke="#5d6b7d" stroke-width="2" />
+        <g class="bk-item ad90">
+          <rect x="646" y="118" width="30" height="34" rx="3" fill="none" stroke="#f7b955" stroke-width="2" />
+          <line x1="646" y1="128" x2="676" y2="128" stroke="#f7b955" stroke-width="2" />
+        </g>
+        <g class="bk-item ad270">
+          <rect x="686" y="112" width="24" height="40" rx="3" fill="none" stroke="#5eead4" stroke-width="2" />
+          <path d="M686 112l12-10 12 10" fill="none" stroke="#5eead4" stroke-width="2" />
+        </g>
+        <g class="bk-item ad450">
+          <rect x="720" y="130" width="34" height="22" rx="3" fill="none" stroke="#98a2b3" stroke-width="2" />
+          <line x1="728" y1="140" x2="746" y2="140" stroke="#98a2b3" stroke-width="2" />
+        </g>
+        <g class="bk-item ad630">
+          <path d="M762 132l18 20M780 132l-18 20" stroke="#f7b955" stroke-width="2" stroke-linecap="round" />
+          <circle cx="761" cy="129" r="3" fill="none" stroke="#f7b955" stroke-width="2" />
+          <circle cx="781" cy="129" r="3" fill="none" stroke="#f7b955" stroke-width="2" />
+        </g>
+        <g class="bk-item ad810">
+          <rect x="788" y="120" width="18" height="32" rx="3" fill="none" stroke="#5eead4" stroke-width="2" />
+        </g>
+        <g class="bk-tag ad1250">
+          <text x="715" y="252" text-anchor="middle" fill="#f3f5f8" font-size="26" font-weight="700">$42</text>
+          <text x="715" y="272" text-anchor="middle" fill="#7f8a9b" font-size="12">prices in the United States</text>
+        </g>
+      </g>
+
+      <text class="bk-cap" x="480" y="34" text-anchor="middle" fill="#f7b955" font-size="13" letter-spacing="0.08em">THE SAME GOODS, PRICED WHERE THEY ARE SOLD</text>
+    </svg>
+    <figcaption class="anim-caption">Rice, milk, a bus ride, a haircut, a phone. The same five things, priced where they are sold.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>What you just did, in words</h2>
+    <p>Take a fixed list of things a household buys and price that list in two countries on the same day. You now have two totals in two currencies, and dividing one by the other gives a rate. If the basket costs <span class="mono">&#8377;2,400</span> in India and <span class="mono">$42</span> in the United States, the rate that makes them equal is <span class="mono">2,400 &divide; 42 &asymp; 57</span> rupees to the dollar.</p>
+    <p>The bank is quoting 92.89. The dollar buys more rupees than prices require, which is the same statement as: a rupee buys more in India than the exchange rate admits. That is why <span class="mono">&#8377;1,00,000</span> feels like far more than <span class="mono">$1,077</span> when you are actually there.</p>
+
+    <h2>Why the two numbers differ at all</h2>
+    <p>Because most of what you spend money on cannot be shipped. A haircut in Bengaluru and a haircut in Boston are not the same product competing in one market: they are made by people paid local wages, in local premises, at local rents. Those costs set the price, and they vary enormously between countries.</p>
+    <p>Things that can be shipped, like a phone or a laptop, do converge. If the same laptop cost half as much in one country, people would buy it there and sell it here until the gap closed. So traded goods stay close to one world price, and everything tied to local labour and local rent does not. That split is the whole reason the market rate and the PPP rate can sit so far apart.</p>
+
+    <div class="keyidea">
+      <span>Worth remembering</span>
+      PPP is not a prediction of where the exchange rate will go. It is a statement about prices today: what the same basket costs in each place.
+    </div>
+
+    <h2>Where the official numbers come from</h2>
+    <p>The World Bank publishes a PPP conversion factor for each economy, built from a coordinated price survey called the International Comparison Program. The factor is the number of local currency units needed to buy what one US dollar buys in the United States. India's factor for 2025 is 19.84, so the calculator prints a PPP rate of about 19.84 rupees to the dollar while the bank quotes 92.89.</p>
+    <p>Your basket gave 57 rather than 19.84 because it is a different basket, priced by hand, not a national average over thousands of prices. Both are honest answers to slightly different questions.</p>
+
+    <div class="check" data-answer="1">
+      <p class="check-q">A basket costs &#8377;3,000 in India and $60 in the United States. What rate do prices imply?</p>
+      <div class="check-options">
+        <button type="button" class="check-opt">About 30 rupees to the dollar</button>
+        <button type="button" class="check-opt">About 50 rupees to the dollar</button>
+        <button type="button" class="check-opt">About 92.89 rupees to the dollar</button>
+      </div>
+      <p class="check-why" hidden>3,000 &divide; 60 = 50. The market rate being 92.89 is exactly the point: the dollar goes further at the bank than it does in an Indian shop, which is why the calculator shows two different answers.</p>
+    </div>
+
+    <h2>Try it with your own number</h2>
+    <p>The <a href="../#calculator">calculator on the front page</a> does this for about 200 countries and eleven years of factors. Put in an amount, pick two countries, and read the two figures side by side.</p>
+  </div>
+
+  <nav class="pager" aria-label="Chapter navigation">
+    <a href="./">
+      <span>Start</span>
+      <b>&larr; All chapters</b>
+    </a>
+    <a class="next" href="market-vs-ppp.html">
+      <span>Question 02</span>
+      <b>Why is the bank rate so far from prices? &rarr;</b>
+    </a>
+  </nav>
+</main>
+
+<footer class="wrap">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <span><a href="../">Back to the calculator</a></span>
+</footer>
+
+<script type="module" src="../assets/js/learn.js"></script>
+<script type="module" src="../assets/js/learn-lab.js"></script>
+</body>
+</html>

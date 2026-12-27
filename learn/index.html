@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u6GiRV/7Qs+xDDP4Pe+Q2F04oMSSpJfa8s3ut8E91VY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>Learn purchasing power parity | Parity</title>
+<meta name="description" content="A question-led short course on purchasing power parity. Answer each question on the page with a hands-on example, then read why the answer is what it is. Four chapters, a quiz, no sign-up." />
+<meta name="theme-color" content="#080a0d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080a0d'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f7b955'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../assets/css/fonts-site.css" />
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="stylesheet" href="../assets/css/learn.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<link rel="stylesheet" href="../assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="../assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="../">Calculator</a>
+    <a href="../map.html">Map</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../tools.html">Tools</a>
+    <a href="./" aria-current="page">Learn</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">Start here &middot; four questions</span>
+    <h1>Guess first. <em>Then find out.</em></h1>
+    <p class="lede">No reading before the first answer. Each chapter opens with a question you answer yourself, on the page, with real numbers. The explanation comes after, and it lands because you already felt the gap.</p>
+  </section>
+
+  <section class="lab" data-lab="guess">
+    <p class="lab-kicker">Question 1 of 1 &middot; your turn</p>
+    <h2 class="lab-q">&#8377;1,00,000 leaves India. How much does it buy in the United States?</h2>
+    <p class="lab-note lab-note-tight" >Drag to your guess. Not the bank's number, the shopping number: what the same money would buy if the prices around you were American.</p>
+    <input class="lab-slider" type="range" min="0" max="12000" step="50" value="1077" data-guess-slider aria-label="Your guess, in US dollars" />
+    <div class="lab-scale"><span>$0</span><span>Your guess: <b data-guess-value>$1,077</b></span><span>$12,000</span></div>
+    <button type="button" class="lab-btn" data-guess-reveal>Show me the answer</button>
+    <div class="lab-answer" data-guess-answer hidden>
+      <span class="big">$5,041</span>
+      <p data-guess-verdict></p>
+      <p>The bank turns &#8377;1,00,000 into $1,077. At American prices the same money buys $5,041 worth of everyday things, because prices in India are about a fifth of American ones. That gap is purchasing power parity, and every chapter here is one way of looking at it.</p>
+    </div>
+  </section>
+
+  <figure class="anim-frame is-scale">
+    <svg viewBox="0 0 960 300" role="img" aria-label="A balance scale: Rs 1,00,000 on the left, $1,077 on the right. The beam tips towards the dollars, then a basket of goods appears and the scale levels again.">
+      <defs>
+        <radialGradient id="psGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f7b955" stop-opacity="0.30" />
+          <stop offset="60%" stop-color="#f7b955" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#f7b955" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <ellipse class="ps-glow" cx="480" cy="176" rx="330" ry="78" fill="url(#psGlow)" />
+
+      <rect x="474" y="176" width="12" height="86" rx="6" fill="#2a333f" />
+      <ellipse cx="480" cy="266" rx="70" ry="9" fill="#1b222b" />
+
+      <g class="ps-beam">
+        <rect x="288" y="170" width="384" height="9" rx="4.5" fill="#7f8a9b" />
+        <circle cx="480" cy="176" r="10" fill="#080a0d" stroke="#f7b955" stroke-width="3" />
+        <circle cx="300" cy="174" r="5" fill="#f7b955" />
+        <circle cx="660" cy="174" r="5" fill="#5eead4" />
+      </g>
+
+      <g class="ps-pan-l">
+        <line x1="300" y1="176" x2="300" y2="212" stroke="#39424f" stroke-width="2" />
+        <path d="M258 214h84l-12 22h-60z" fill="#161d25" stroke="#39424f" stroke-width="2" stroke-linejoin="round" />
+        <rect x="272" y="196" width="56" height="9" rx="4.5" fill="#f7b955" opacity="0.9" />
+        <rect x="276" y="186" width="48" height="9" rx="4.5" fill="#f7b955" opacity="0.7" />
+        <text x="300" y="258" text-anchor="middle" fill="#f3f5f8" font-size="17" font-weight="700">&#8377;1,00,000</text>
+        <text x="300" y="276" text-anchor="middle" fill="#7f8a9b" font-size="12">what you have</text>
+      </g>
+
+      <g class="ps-pan-r">
+        <line x1="660" y1="176" x2="660" y2="212" stroke="#39424f" stroke-width="2" />
+        <path d="M618 214h84l-12 22h-60z" fill="#161d25" stroke="#39424f" stroke-width="2" stroke-linejoin="round" />
+        <rect x="636" y="196" width="48" height="9" rx="4.5" fill="#5eead4" opacity="0.85" />
+        <g class="ps-coins">
+          <rect x="640" y="186" width="40" height="9" rx="4.5" fill="#5eead4" opacity="0.6" />
+        </g>
+        <text x="660" y="258" text-anchor="middle" fill="#f3f5f8" font-size="17" font-weight="700">$1,077</text>
+        <text x="660" y="276" text-anchor="middle" fill="#7f8a9b" font-size="12">at the bank rate</text>
+      </g>
+
+      <g class="ps-basket">
+        <path d="M604 96h112l-14 40h-84z" fill="none" stroke="#f7b955" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round" />
+        <path d="M620 96c4-14 16-20 40-20s36 6 40 20" fill="none" stroke="#f7b955" stroke-width="2" stroke-dasharray="5 5" />
+        <text x="660" y="38" text-anchor="middle" fill="#f7b955" font-size="12" letter-spacing="0.06em">SAME BASKET OF GOODS</text>
+      </g>
+    </svg>
+    <figcaption class="anim-caption">The scale that never balances until the basket is counted.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <p class="after-lab">Money is a claim on things. A currency converter only tells you how many units of another currency you can get. It says nothing about how many things those units will buy once you are standing in a shop abroad, and that second question is the one this course is about.</p>
+
+    <div class="keyidea">
+      <span>The whole idea in one line</span>
+      Purchasing power parity asks: how much would the same basket of everyday goods cost in each country, in the same currency? The answer is the exchange rate prices imply, and it is rarely the rate your bank gives you.
+    </div>
+  </div>
+
+  <nav class="chapter-list" aria-label="Chapters">
+    <a class="chapter-card" href="what-is-ppp.html">
+      <span class="chapter-num">I</span>
+      <span>
+        <h3>What does the same basket cost in two countries?</h3>
+        <p>Price five everyday things yourself and watch a second exchange rate appear.</p>
+      </span>
+      <span class="chapter-meta">4 min</span>
+    </a>
+    <a class="chapter-card" href="market-vs-ppp.html">
+      <span class="chapter-num">II</span>
+      <span>
+        <h3>Why is the bank rate so far from prices?</h3>
+        <p>Send an amount both ways and see which number answers which question.</p>
+      </span>
+      <span class="chapter-meta">4 min</span>
+    </a>
+    <a class="chapter-card" href="price-levels.html">
+      <span class="chapter-num">III</span>
+      <span>
+        <h3>Which countries are actually cheap?</h3>
+        <p>Pick a country and find out what your money feels like there.</p>
+      </span>
+      <span class="chapter-meta">3 min</span>
+    </a>
+    <a class="chapter-card" href="salaries.html">
+      <span class="chapter-num">IV</span>
+      <span>
+        <h3>Which offer is really better?</h3>
+        <p>Two salaries, two countries, one verdict you compute yourself.</p>
+      </span>
+      <span class="chapter-meta">5 min</span>
+    </a>
+    <a class="chapter-card is-quiz" href="quiz.html">
+      <span class="chapter-num">V</span>
+      <span>
+        <h3>The beginner quiz</h3>
+        <p>Ten questions, every answer explained. No sign-up, no timer.</p>
+      </span>
+      <span class="chapter-meta">6 min</span>
+    </a>
+    <a class="chapter-card" href="glossary.html">
+      <span class="chapter-num">&sect;</span>
+      <span>
+        <h3>Glossary</h3>
+        <p>Twelve terms, defined plainly, for when a word feels slippery.</p>
+      </span>
+      <span class="chapter-meta">2 min</span>
+    </a>
+  </nav>
+
+  <div class="prose">
+    <h2>What you will be able to do afterwards</h2>
+    <ul>
+      <li>Work out for yourself what a basket implies about the exchange rate, and say why it differs from the bank's.</li>
+      <li>Explain why <span class="mono">&#8377;1,00,000</span> is not <span class="mono">$1,077</span> of American life.</li>
+      <li>Use a price level to judge whether a country is cheap, expensive, or roughly like home.</li>
+      <li>Compare two job offers in two currencies without being fooled by the bank rate.</li>
+    </ul>
+    <p class="figure-note">Every exercise uses the World Bank PPP factors for 2025 and the ECB reference rates bundled with this site, so your answers match the calculator on the front page. Nothing here needs an account.</p>
+  </div>
+
+  <nav class="pager" aria-label="Chapter navigation">
+    <a class="next" href="what-is-ppp.html">
+      <span>Question 01</span>
+      <b>What does the same basket cost in two countries? &rarr;</b>
+    </a>
+  </nav>
+</main>
+
+<footer class="wrap">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <span><a href="../">Back to the calculator</a></span>
+</footer>
+
+<script type="module" src="../assets/js/learn.js"></script>
+<script type="module" src="../assets/js/learn-lab.js"></script>
+</body>
+</html>

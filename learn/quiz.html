@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u6GiRV/7Qs+xDDP4Pe+Q2F04oMSSpJfa8s3ut8E91VY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>The beginner quiz: purchasing power parity | Parity</title>
+<meta name="description" content="Ten questions on purchasing power parity, written for beginners, with every answer explained. No sign-up, no timer, your best score is kept on your own device." />
+<meta name="theme-color" content="#080a0d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080a0d'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f7b955'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../assets/css/fonts-site.css" />
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="stylesheet" href="../assets/css/learn.css" />
+<link rel="stylesheet" href="../assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="../assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="../">Calculator</a>
+    <a href="../map.html">Map</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../tools.html">Tools</a>
+    <a href="./" aria-current="page">Learn</a>
+    <a href="quiz.html" aria-current="page">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">The quiz &middot; ten questions</span>
+    <h1>Check what <em>stuck.</em></h1>
+    <p class="lede">Ten questions, beginner level, no timer. Every answer is explained whether you get it right or not, and you can retake it as often as you like.</p>
+  </section>
+
+  <figure class="anim-frame">
+    <svg viewBox="0 0 960 300" role="img" aria-label="One question with three possible answers. A guess marks the second answer with a question mark and a dashed amber line, then the first answer is marked with a therefore sign and a solid line: the answer is what the basket of everyday goods costs.">
+      <g stroke="rgba(246,239,224,0.13)" stroke-width="1">
+        <line x1="96" y1="96" x2="864" y2="96" />
+        <line x1="96" y1="166" x2="864" y2="166" />
+        <line x1="96" y1="236" x2="864" y2="236" />
+      </g>
+      <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#7f8a9b" letter-spacing="0.12em">
+        <text x="58" y="80">A</text>
+        <text x="58" y="150">B</text>
+        <text x="58" y="220">C</text>
+      </g>
+      <g font-family="'Instrument Sans', system-ui, sans-serif" font-size="16" fill="#f6efe0">
+        <text class="qa-row qa-row-a" x="96" y="80">What the same basket of everyday goods costs</text>
+        <text class="qa-row qa-row-b" x="96" y="150">What each country&#8217;s central bank charges for money</text>
+        <text class="qa-row qa-row-c" x="96" y="220">How much currency each government prints</text>
+      </g>
+
+      <g class="qa-guess">
+        <text x="24" y="150" font-size="17" fill="#f7b955" font-family="'IBM Plex Mono', monospace">&#8757;</text>
+      </g>
+      <line class="qa-guess-rule" x1="96" y1="166" x2="864" y2="166" stroke="#f7b955" stroke-width="2" stroke-dasharray="7 7" />
+
+      <g class="qa-answer">
+        <text x="24" y="80" font-size="17" fill="#5eead4" font-family="'IBM Plex Mono', monospace">&#8756;</text>
+      </g>
+      <line class="qa-answer-rule" x1="96" y1="96" x2="864" y2="96" stroke="#5eead4" stroke-width="2" />
+
+      <text class="qa-note" x="96" y="272" font-size="14" fill="#5eead4" font-family="'Instrument Sans', sans-serif">A guess is a position you take. The answer is the one the prices support.</text>
+    </svg>
+    <figcaption class="anim-caption">One question, three answers. The guess goes down first and looks settled; the answer arrives second and stays.</figcaption>
+  </figure>
+
+  <section class="quiz-shell" data-quiz aria-live="polite">
+    <div class="quiz-top">
+      <span data-progress>Question 1 of 10</span>
+      <div class="quiz-track"><div class="quiz-fill"></div></div>
+    </div>
+
+    <div class="quiz-card">
+      <h2 class="quiz-q">Loading question&hellip;</h2>
+      <div class="quiz-opts"></div>
+      <p class="quiz-why" hidden></p>
+      <div class="quiz-actions">
+        <button type="button" class="btn" data-next hidden>Next question</button>
+      </div>
+    </div>
+
+    <div class="quiz-done" hidden>
+      <svg class="qz-ring" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Your score">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="6" />
+        <circle class="arc" cx="60" cy="60" r="54" fill="none" stroke="#5eead4" stroke-width="6" stroke-linecap="round" transform="rotate(-90 60 60)" />
+      </svg>
+      <h2>Chapter complete</h2>
+      <p class="quiz-score">0 / 10</p>
+      <p data-verdict></p>
+      <p data-best></p>
+      <div class="quiz-review"></div>
+      <div class="quiz-actions quiz-actions-centre" >
+        <button type="button" class="btn" data-restart>Take it again</button>
+        <a class="btn ghost" href="../#calculator">Back to the calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>Where the questions come from</h2>
+    <p>Every number in the quiz is from this site's own data: the World Bank PPP factors for 2025 and the ECB reference rates bundled with the page. If you get one wrong and the explanation surprises you, the chapter it comes from is linked from the <a href="./">course index</a>.</p>
+  </div>
+
+  <nav class="pager" aria-label="Chapter navigation">
+    <a href="salaries.html">
+      <span>Chapter 04</span>
+      <b>&larr; Salaries, offers and moving abroad</b>
+    </a>
+    <a class="next" href="./">
+      <span>All chapters</span>
+      <b>Back to the start &rarr;</b>
+    </a>
+  </nav>
+</main>
+
+<footer class="wrap">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <span><a href="../">Back to the calculator</a></span>
+</footer>
+
+<script type="module" src="../assets/js/quiz.js"></script>
+</body>
+</html>

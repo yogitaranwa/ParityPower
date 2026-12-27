@@ -1,0 +1,201 @@
+/* Parity — the country pages. Same ink ground, cream figures, mono labels as the
+   rest of the site; the only new things are the figure row, the switcher and the
+   neighbour tables. */
+
+.country-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px 26px;
+  margin: 34px 0 0;
+  padding: 22px 24px;
+  border: 1px solid rgba(246, 239, 224, 0.14);
+  background: var(--ink-2, #151910);
+}
+
+.country-cell dt {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+  margin-bottom: 6px;
+}
+
+.country-cell dd {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--cream, #f6efe0);
+}
+
+.country-cell dd em {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+  margin-left: 4px;
+}
+
+.country-switcher {
+  margin: 22px 0 0;
+}
+
+.country-switch {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 260px;
+}
+
+.country-switch span {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+}
+
+.country-switch select {
+  appearance: none;
+  background: var(--ink-2, #151910);
+  color: var(--cream, #f6efe0);
+  border: 1px solid rgba(246, 239, 224, 0.22);
+  border-radius: 0;
+  padding: 11px 34px 11px 13px;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 15px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--mute, #a79d87) 50%),
+    linear-gradient(135deg, var(--mute, #a79d87) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.country-switch select:focus-visible {
+  outline: 2px solid var(--amber, #f3a93a);
+  outline-offset: 2px;
+}
+
+.country-switch-fallback {
+  color: var(--amber, #f3a93a);
+  font-size: 14px;
+}
+
+.country-body {
+  margin: 40px 0 0;
+  max-width: 74ch;
+}
+
+.country-body h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+  margin: 0 0 12px;
+  color: var(--cream, #f6efe0);
+}
+
+.country-body p {
+  font-size: 16px;
+  line-height: 1.68;
+  color: var(--cream-2, #ded4c0);
+  margin: 0 0 14px;
+}
+
+.country-neighbours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  margin: 34px 0 0;
+}
+
+.country-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgba(246, 239, 224, 0.14);
+  font-size: 15px;
+  color: var(--cream-2, #ded4c0);
+}
+
+.country-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 9px;
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+}
+
+.country-table th,
+.country-table td {
+  text-align: left;
+  padding: 10px 13px;
+  border-bottom: 1px solid rgba(246, 239, 224, 0.07);
+  font-weight: 400;
+}
+
+.country-table thead th {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+  border-bottom: 1px solid rgba(246, 239, 224, 0.18);
+}
+
+.country-table tbody th {
+  color: var(--cream, #f6efe0);
+}
+
+.country-table tbody th a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 239, 224, 0.25);
+}
+
+.country-table tbody th a:hover {
+  border-bottom-color: var(--amber, #f3a93a);
+  color: var(--amber, #f3a93a);
+}
+
+.country-table tbody td {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.country-list {
+  margin: 34px 0 0;
+}
+
+.country-list .country-table tbody tr:hover th,
+.country-list .country-table tbody tr:hover td {
+  background: rgba(246, 239, 224, 0.04);
+}
+
+@media (max-width: 620px) {
+  .country-figures {
+    padding: 18px 16px;
+    gap: 14px 18px;
+  }
+
+  .country-cell dd {
+    font-size: 24px;
+  }
+
+  .country-switch {
+    min-width: 100%;
+  }
+
+  .country-table {
+    font-size: 14px;
+  }
+
+  .country-table th,
+  .country-table td {
+    padding: 9px 10px;
+  }
+}

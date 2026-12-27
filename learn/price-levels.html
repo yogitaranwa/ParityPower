@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u6GiRV/7Qs+xDDP4Pe+Q2F04oMSSpJfa8s3ut8E91VY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>Which countries are actually cheap? | Parity</title>
+<meta name="description" content="Chapter three of the Parity course. Pick a country, put in money, and see what it feels like there. Price levels explained by doing, not by definition." />
+<meta name="theme-color" content="#080a0d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080a0d'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f7b955'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../assets/css/fonts-site.css" />
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="stylesheet" href="../assets/css/learn.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<link rel="stylesheet" href="../assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="../assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="../">Calculator</a>
+    <a href="../map.html">Map</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../tools.html">Tools</a>
+    <a href="./" aria-current="page">Learn</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">Question <b>03</b> &middot; answer it first</span>
+    <h1>Which countries are actually cheap?</h1>
+    <p class="lede">Forget exchange rates for a moment. Pick a country, put in money, and see what it feels like to hold it there. The number you get is the price level, and it is the fastest way to judge a place.</p>
+  </section>
+
+  <section class="lab" data-lab="level">
+    <p class="lab-kicker">Your turn &middot; pick any country</p>
+    <h2 class="lab-q">What does $1,000 feel like in your chosen country?</h2>
+    <div class="lab-fields">
+      <label class="lab-field">
+        <span>Country</span>
+        <select data-level-country aria-label="Country to check"></select>
+      </label>
+      <label class="lab-field">
+        <span>Money you bring</span>
+        <span class="lab-input"><span class="lab-unit">$</span><input type="text" inputmode="decimal" value="1000" data-level-amount aria-label="Amount in US dollars" /></span>
+      </label>
+      <label class="lab-field">
+        <span>Price level, United States = 100</span>
+        <span class="lab-input"><input type="text" value="" data-level-value aria-readonly="true" readonly aria-label="Price level" /></span>
+      </label>
+    </div>
+    <div class="level-track" aria-hidden="true"><div class="level-fill" data-level-bar></div></div>
+    <div class="lab-out">
+      <div>
+        <span>It feels like you have</span>
+        <b class="is-buy" data-level-feels>&mdash;</b>
+      </div>
+    </div>
+    <p class="lab-note" data-level-note></p>
+  </section>
+
+  <div class="prose">
+    <p class="after-lab">You just divided by a price level and got a different amount of money back. That is the whole trick: a price level of 21 means everyday life costs about a fifth of America, so the same dollars feel like five times as much. Under 100 is cheap, over 100 is dear, and 100 is level with the United States.</p>
+  </div>
+
+  <figure class="anim-frame">
+    <svg viewBox="0 0 960 340" role="img" aria-label="Horizontal bars of price levels against the United States at 100: India 21, Vietnam 28, Thailand 31, Japan 64, Germany 77, United Kingdom 90, United States 100, Switzerland 123.">
+      <line x1="702" y1="34" x2="702" y2="316" stroke="#5d6b7d" stroke-width="1.5" stroke-dasharray="6 6" />
+      <text x="702" y="24" text-anchor="middle" fill="#98a2b3" font-size="11" letter-spacing="0.08em">UNITED STATES = 100</text>
+
+      <g font-size="13" fill="#dbe1ea" text-anchor="end">
+        <text x="196" y="74">India</text>
+        <text x="196" y="108">Vietnam</text>
+        <text x="196" y="142">Thailand</text>
+        <text x="196" y="176">Japan</text>
+        <text x="196" y="210">Germany</text>
+        <text x="196" y="244">United Kingdom</text>
+        <text x="196" y="278">United States</text>
+        <text x="196" y="312">Switzerland</text>
+      </g>
+
+      <g>
+        <rect x="210" y="62" width="103" height="14" rx="7" fill="#5eead4" class="pl-bar ad0" />
+        <rect x="210" y="96" width="138" height="14" rx="7" fill="#5eead4" class="pl-bar ad120" />
+        <rect x="210" y="130" width="153" height="14" rx="7" fill="#5eead4" class="pl-bar ad240" />
+        <rect x="210" y="164" width="315" height="14" rx="7" fill="#5eead4" class="pl-bar ad360" />
+        <rect x="210" y="198" width="379" height="14" rx="7" fill="#5eead4" class="pl-bar ad480" />
+        <rect x="210" y="232" width="443" height="14" rx="7" fill="#5eead4" class="pl-bar ad600" />
+        <rect x="210" y="266" width="492" height="14" rx="7" fill="#f3f5f8" class="pl-bar ad720" />
+        <rect x="210" y="300" width="606" height="14" rx="7" fill="#f7b955" class="pl-bar ad840" />
+      </g>
+
+      <g font-size="12" font-weight="600" fill="#f3f5f8" class="pl-num">
+        <text x="323" y="74">21</text>
+        <text x="358" y="108">28</text>
+        <text x="373" y="142">31</text>
+        <text x="535" y="176">64</text>
+        <text x="599" y="210">77</text>
+        <text x="663" y="244">90</text>
+        <text x="712" y="278">100</text>
+        <text x="826" y="312">123</text>
+      </g>
+    </svg>
+    <figcaption class="anim-caption">Price level against the United States, 2025 World Bank factors and the reference rates bundled with this site.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>What the number means</h2>
+    <p>The price level is the cost of the same basket in a country divided by its cost in the United States, with both expressed in the same currency. Set the United States at 100 and every other country lands somewhere on the scale.</p>
+    <p>India at <strong>21</strong> means the basket costs about a fifth of what it costs in America. Switzerland at <strong>123</strong> means about a quarter more. A country at exactly 100 would be level with the United States, which is rare: the United Kingdom sits at 90, close but not level.</p>
+
+    <div class="keyidea">
+      <span>The one conversion to remember</span>
+      Divide your money by the price level to see what it feels like locally. At a price level of 34, <span class="mono">$1,000 &divide; 0.34 &asymp; $2,940</span> of local buying power. At 123, the same <span class="mono">$1,000</span> feels like about <span class="mono">$813</span>.
+    </div>
+
+    <h2>Two ends of the scale</h2>
+    <p>The cheapest places are not a random list. They are countries where wages are low and services are cheap: India, Vietnam, Thailand, much of South Asia and parts of Africa. The expensive end is rich countries where labour costs a lot and land is scarce, with Switzerland, Norway and Singapore at the top.</p>
+    <p>The United States sits high for a rich country because its services are expensive, but it is not the most expensive place in the world. That surprises people who assume the dollar is always strong; a strong currency and a high price level are related, but they are not the same measurement.</p>
+
+    <h2>Where a price level stops being useful</h2>
+    <p>A price level is a national average over a basket. It cannot tell you what a flat in one neighbourhood costs against another, whether the bread is any good, or whether the hospital is close. If you are considering a move, use it to set expectations, then check rent and salaries for the actual city.</p>
+    <p>It is also slow: the factors are annual and come from a survey that runs in rounds, so a country in the middle of a currency crisis can be far from its published level. When the gap between the market rate and the official rate grows large, the site refuses to answer rather than print a misleading number.</p>
+
+    <div class="check" data-answer="0">
+      <p class="check-q">A country's price level is 90. You are offered 40,000 of its currency a month, and the same job at home pays 40,000 of your own currency, where the price level is 100. Who is better off on prices alone?</p>
+      <div class="check-options">
+        <button type="button" class="check-opt">The offer abroad, by about 11%</button>
+        <button type="button" class="check-opt">The job at home, by about 10%</button>
+        <button type="button" class="check-opt">Exactly the same</button>
+      </div>
+      <p class="check-why" hidden>Divide by the price level: 40,000 &divide; 0.90 &asymp; 44,400 in home-equivalent buying power, about 11% more. This is only the price side; tax, rent and what the job actually is still decide it.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Chapter navigation">
+    <a href="market-vs-ppp.html">
+      <span>Question 02</span>
+      <b>&larr; Why is the bank rate so far from prices?</b>
+    </a>
+    <a class="next" href="salaries.html">
+      <span>Question 04</span>
+      <b>Which offer is really better? &rarr;</b>
+    </a>
+  </nav>
+</main>
+
+<footer class="wrap">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <span><a href="../">Back to the calculator</a></span>
+</footer>
+
+<script type="module" src="../assets/js/learn.js"></script>
+<script type="module" src="../assets/js/learn-lab.js"></script>
+</body>
+</html>

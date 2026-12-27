@@ -1,0 +1,157 @@
+/* Parity — the reverse lookup. Same ink ground and cream answer as the other
+   tools; the only new thing is the ranked table. */
+
+.reverse-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 16px 24px 0;
+}
+
+.reverse-sort {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute, #a79d87);
+}
+
+.reverse-sort select {
+  appearance: none;
+  background: var(--ink, #0e1109);
+  color: var(--cream, #f6efe0);
+  border: 1px solid rgba(246, 239, 224, 0.22);
+  border-radius: 0;
+  padding: 8px 10px;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.reverse-sort select:focus-visible {
+  outline: 2px solid var(--amber, #f3a93a);
+  outline-offset: 2px;
+}
+
+.reverse-table-wrap {
+  margin: 16px 24px 24px;
+  border: 1px solid rgba(246, 239, 224, 0.14);
+  max-height: 640px;
+  overflow: auto;
+}
+
+.reverse-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: var(--cream-2, #ded4c0);
+}
+
+.reverse-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ink-2, #151910);
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(246, 239, 224, 0.18);
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--mute, #a79d87);
+}
+
+.reverse-table tbody th,
+.reverse-table tbody td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(246, 239, 224, 0.07);
+  font-weight: 400;
+}
+
+.reverse-table tbody th {
+  color: var(--cream, #f6efe0);
+}
+
+.reverse-table tbody td:nth-child(2),
+.reverse-table tbody td:nth-child(3) {
+  font-family: var(--mono, 'IBM Plex Mono', monospace);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reverse-table tbody td:nth-child(4) {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.reverse-table tbody tr:hover th,
+.reverse-table tbody tr:hover td {
+  background: rgba(246, 239, 224, 0.04);
+}
+
+.rev-buys.is-up {
+  color: var(--mint, #7fe3c6);
+}
+
+.rev-buys.is-down {
+  color: var(--amber, #f3a93a);
+}
+
+/* Rows arrive in order, so the ranking reads as a ranking rather than a dump.
+   The stagger is in classes because the policy allows no style attributes. */
+.rev-row {
+  animation: rev-row-in 0.4s ease both;
+}
+
+.rev-in-0 { animation-delay: 0s; }
+.rev-in-1 { animation-delay: 0.03s; }
+.rev-in-2 { animation-delay: 0.06s; }
+.rev-in-3 { animation-delay: 0.09s; }
+.rev-in-4 { animation-delay: 0.12s; }
+.rev-in-5 { animation-delay: 0.15s; }
+.rev-in-6 { animation-delay: 0.18s; }
+.rev-in-7 { animation-delay: 0.21s; }
+.rev-in-8 { animation-delay: 0.24s; }
+.rev-in-9 { animation-delay: 0.27s; }
+.rev-in-10 { animation-delay: 0.3s; }
+.rev-in-11 { animation-delay: 0.33s; }
+.rev-in-12 { animation-delay: 0.36s; }
+.rev-in-13 { animation-delay: 0.39s; }
+
+@keyframes rev-row-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .reverse-controls {
+    padding: 14px 16px 0;
+  }
+
+  .reverse-table-wrap {
+    margin: 14px 16px 20px;
+  }
+
+  .reverse-table {
+    min-width: 540px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rev-row {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

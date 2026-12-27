@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>What an amount was worth, back to 1901 | Parity</title>
+<meta name="description" content="Carry an amount from any year to now, country by country, on the long-run consumer price index. Gaps stay gaps, reconstructed years are marked, and every series names its source." />
+<meta name="theme-color" content="#0e1109" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230e1109'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f3a93a'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/learn.css" />
+<link rel="stylesheet" href="assets/css/compare.css" />
+<link rel="stylesheet" href="assets/css/inflation.css" />
+<link rel="stylesheet" href="assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="./">Calculator</a>
+    <a href="map.html">Map</a>
+    <a href="compare.html">Compare</a>
+    <a href="tools.html">Tools</a>
+    <a href="inflation.html" aria-current="page">Inflation</a>
+    <a href="learn/">Learn</a>
+    <a href="learn/quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">Long-run prices &middot; <span data-inflation-count>193</span> countries</span>
+    <h1>What an amount <em>was worth.</em></h1>
+    <p class="lede">Carry an amount from any year the record covers to today. The series is the consumer price index, annual average, 2010 = 100; a ratio between two years is the deflator. Where a year is missing it stays missing, and where the early years are a reconstruction the line says so.</p>
+  </section>
+
+  <section class="tool" data-inflation>
+    <header class="tool-head">
+      <h2>One amount, two years</h2>
+      <p>Pick a country, an amount, and the two years. The answer is the same purchasing power at the prices of the later year.</p>
+    </header>
+
+    <div class="tool-grid tool-grid-wide">
+      <label class="field">
+        <span>Country</span>
+        <select data-inflation-country></select>
+      </label>
+      <label class="field">
+        <span>Amount then</span>
+        <input type="number" inputmode="numeric" min="0" step="100" value="1000" data-inflation-amount />
+      </label>
+      <label class="field">
+        <span>From</span>
+        <select data-inflation-from></select>
+      </label>
+      <label class="field">
+        <span>To</span>
+        <select data-inflation-to></select>
+      </label>
+    </div>
+
+    <div class="answer" data-inflation-answer aria-live="polite"></div>
+
+    <div class="inflation-chart" data-inflation-chart></div>
+
+    <p class="inflation-source" data-inflation-source></p>
+  </section>
+
+  <section class="tool-notes">
+    <h2>What this is, and what it is not</h2>
+    <p>The index measures the price of a changing basket of household goods, not the price of one thing. A house, a train ticket and a bag of rice have all moved differently from the average, so treat the answer as the general drift of prices, not a valuation of an object.</p>
+    <p>Countries start where their continuous record starts, and the page says the first year it has rather than drawing a line from somewhere it does not. India begins in 1953, which is the earliest continuous series that exists openly. The United Kingdom reaches back to 1661.</p>
+    <p>Years marked as a reconstruction are a historical proxy, not a contemporaneous official index. They are drawn dashed. Jumps of several hundred percent in a single year are real data, usually a currency collapse, not a plotting error.</p>
+    <p class="inflation-licence" data-inflation-licence></p>
+  </section>
+
+  <nav class="pager" aria-label="Next">
+    <a class="next" href="reverse.html">Rank every country against your salary <span aria-hidden="true">&rarr;</span></a>
+  </nav>
+</main>
+
+<footer class="wrap learn-foot">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <a href="./">Back to the calculator</a>
+</footer>
+
+<script type="module" src="assets/js/inflation.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u6GiRV/7Qs+xDDP4Pe+Q2F04oMSSpJfa8s3ut8E91VY='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>Which offer is really better? | Parity</title>
+<meta name="description" content="Chapter four of the Parity course. Put two salaries in two countries side by side, get the verdict yourself, and learn what purchasing power still leaves out." />
+<meta name="theme-color" content="#080a0d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080a0d'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f7b955'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../assets/css/fonts-site.css" />
+<link rel="stylesheet" href="../assets/css/style.css" />
+<link rel="stylesheet" href="../assets/css/learn.css" />
+<link rel="stylesheet" href="../assets/css/lab.css" />
+<link rel="stylesheet" href="../assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="../assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="../">Calculator</a>
+    <a href="../map.html">Map</a>
+    <a href="../compare.html">Compare</a>
+    <a href="../tools.html">Tools</a>
+    <a href="./" aria-current="page">Learn</a>
+    <a href="quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">Question <b>04</b> &middot; answer it first</span>
+    <h1>Which offer is really better?</h1>
+    <p class="lede">Two jobs, two countries, two salaries that look nothing alike. Put them in and let prices decide, not the bank. This is the question people actually come to a PPP calculator to answer.</p>
+  </section>
+
+  <section class="lab" data-lab="offer">
+    <p class="lab-kicker">Your turn &middot; both offers at once</p>
+    <h2 class="lab-q">Two offers. Which one buys the better life?</h2>
+    <div class="lab-fields">
+      <label class="lab-field">
+        <span>Offer A &middot; salary</span>
+        <span class="lab-input"><span class="lab-unit" data-offer-a-unit>INR</span><input type="text" inputmode="decimal" value="1800000" data-offer-a-amount aria-label="Salary for offer A" /></span>
+      </label>
+      <label class="lab-field">
+        <span>Offer A &middot; country</span>
+        <select data-offer-a-country aria-label="Country for offer A"></select>
+      </label>
+      <label class="lab-field">
+        <span>Offer B &middot; salary</span>
+        <span class="lab-input"><span class="lab-unit" data-offer-b-unit>USD</span><input type="text" inputmode="decimal" value="95000" data-offer-b-amount aria-label="Salary for offer B" /></span>
+      </label>
+      <label class="lab-field">
+        <span>Offer B &middot; country</span>
+        <select data-offer-b-country aria-label="Country for offer B"></select>
+      </label>
+    </div>
+    <div class="lab-out">
+      <div>
+        <span>Offer A at the bank rate</span>
+        <b class="is-bank" data-offer-a-bank>&mdash;</b>
+      </div>
+      <div>
+        <span>Offer A at purchasing power</span>
+        <b class="is-buy" data-offer-a-buy>&mdash;</b>
+      </div>
+      <div>
+        <span>Offer B at the bank rate</span>
+        <b class="is-bank" data-offer-b-bank>&mdash;</b>
+      </div>
+      <div>
+        <span>Offer B at purchasing power</span>
+        <b class="is-buy" data-offer-b-buy>&mdash;</b>
+      </div>
+    </div>
+    <p class="lab-note" data-offer-verdict></p>
+  </section>
+
+  <div class="prose">
+    <p class="after-lab">Look at what just happened. The two offers are five times apart at the bank rate and roughly level at purchasing power. Same jobs, same numbers, and only one of those comparisons describes the life each salary would buy.</p>
+  </div>
+
+  <figure class="anim-frame">
+    <svg viewBox="0 0 960 320" role="img" aria-label="Two offer cards: Rs 18,00,000 a year in Bengaluru and $95,000 a year in Austin. The Indian offer converts to about $19,378 at the bank rate and about $90,700 at purchasing power, so the two offers are close on prices.">
+      <g class="of-card ad0">
+        <rect x="70" y="60" width="360" height="150" rx="16" fill="#10151b" stroke="rgba(255,255,255,0.10)" />
+        <text x="98" y="96" fill="#98a2b3" font-size="12" letter-spacing="0.1em">BENGALURU</text>
+        <text x="98" y="134" fill="#f3f5f8" font-size="28" font-weight="700">&#8377;18,00,000</text>
+        <text x="98" y="156" fill="#7f8a9b" font-size="13">a year</text>
+        <text x="98" y="188" fill="#f7b955" font-size="14">price level 21</text>
+      </g>
+
+      <g class="of-card ad250">
+        <rect x="530" y="60" width="360" height="150" rx="16" fill="#10151b" stroke="rgba(255,255,255,0.10)" />
+        <text x="558" y="96" fill="#98a2b3" font-size="12" letter-spacing="0.1em">AUSTIN</text>
+        <text x="558" y="134" fill="#f3f5f8" font-size="28" font-weight="700">$95,000</text>
+        <text x="558" y="156" fill="#7f8a9b" font-size="13">a year</text>
+        <text x="558" y="188" fill="#5eead4" font-size="14">price level 100</text>
+      </g>
+
+      <g class="of-line ad600">
+        <text x="70" y="244" fill="#7f8a9b" font-size="13">at the bank rate</text>
+        <text x="250" y="244" fill="#fb7185" font-size="15" font-weight="600">$19,378</text>
+        <text x="70" y="272" fill="#7f8a9b" font-size="13">at purchasing power</text>
+        <text x="250" y="272" fill="#f7b955" font-size="15" font-weight="600">$90,731</text>
+        <text x="530" y="244" fill="#7f8a9b" font-size="13">at the bank rate</text>
+        <text x="700" y="244" fill="#f3f5f8" font-size="15" font-weight="600">$95,000</text>
+        <text x="530" y="272" fill="#7f8a9b" font-size="13">at purchasing power</text>
+        <text x="700" y="272" fill="#f3f5f8" font-size="15" font-weight="600">$95,000</text>
+      </g>
+
+      <g class="of-line ad1100">
+        <text x="480" y="308" text-anchor="middle" fill="#5eead4" font-size="14" font-weight="600">On prices alone: within 5% of each other, not five times apart.</text>
+      </g>
+    </svg>
+    <figcaption class="anim-caption">The same pair of offers, converted two ways. The bank rate makes the Indian offer look five times smaller; prices make it roughly equal.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Why the bank rate misleads you here</h2>
+    <p>Converting a salary at the market rate answers a question nobody asked: what would this money be worth if I moved it abroad and spent it at American prices? If you are going to live in Bengaluru, you will spend it in Bengaluru, at Bengaluru prices, which are about a fifth of American ones.</p>
+    <p>The honest conversion is <span class="mono">18,00,000 &divide; 19.84</span>, the World Bank factor, which gives about <span class="mono">$90,731</span> of American buying power. Against <span class="mono">$95,000</span> in Austin, the two offers are within about 5% of each other on prices alone.</p>
+
+    <div class="keyidea">
+      <span>Rule of thumb</span>
+      For a salary you will spend locally, divide by the PPP factor. For money you will actually move, use the market rate. Mixing the two is how a good offer looks bad and a bad one looks good.
+    </div>
+
+    <h2>What this comparison leaves out</h2>
+    <p>Quite a lot, and it matters:</p>
+    <ul>
+      <li><strong>Tax.</strong> Effective tax on the same nominal salary differs sharply between countries, and take-home pay is what pays rent.</li>
+      <li><strong>Rent and housing.</strong> The single biggest line for most people, and it varies by city far more than by country.</li>
+      <li><strong>What the money buys beyond goods.</strong> Healthcare, schooling, transport, safety, leave, and how far the job takes a career.</li>
+      <li><strong>Savings you send home.</strong> Money you remit is spent at the destination's prices, so that part should be converted at the market rate, not at PPP.</li>
+    </ul>
+    <p>A sensible comparison uses PPP to size the offer, then checks rent, tax and the contract before deciding. The number is a starting point that stops you making a five-fold error, not a verdict.</p>
+
+    <h2>Moving the other way</h2>
+    <p>The same logic runs in reverse, and it is where people get caught out. Earning in a strong currency and spending in a cheap country is the good version. Earning in a cheap country and spending in an expensive one is the hard version: a salary that is comfortable at home converts to something much smaller when it has to pay rent in London or Zurich.</p>
+
+    <div class="check" data-answer="1">
+      <p class="check-q">You will earn abroad and send a fixed amount home every month to your family. Which rate should you use for the part you send?</p>
+      <div class="check-options">
+        <button type="button" class="check-opt">The PPP rate, because it reflects real prices</button>
+        <button type="button" class="check-opt">The market rate, because the money is actually being moved and spent at home prices</button>
+        <button type="button" class="check-opt">Either one, they give the same answer</button>
+      </div>
+      <p class="check-why" hidden>The market rate, since that money genuinely crosses the border and is then spent at the receiving country's prices. Use PPP for the part of your salary you spend where you live.</p>
+    </div>
+
+    <h2>Do it with your own numbers</h2>
+    <p>Put the offer into the <a href="../#calculator">calculator</a>, set the two countries, and read both figures. Then change the year to see how much of the gap is price drift rather than currency movement.</p>
+  </div>
+
+  <nav class="pager" aria-label="Chapter navigation">
+    <a href="price-levels.html">
+      <span>Question 03</span>
+      <b>&larr; Which countries are actually cheap?</b>
+    </a>
+    <a class="next" href="quiz.html">
+      <span>The quiz</span>
+      <b>Ten questions &rarr;</b>
+    </a>
+  </nav>
+</main>
+
+<footer class="wrap">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <span><a href="../">Back to the calculator</a></span>
+</footer>
+
+<script type="module" src="../assets/js/learn.js"></script>
+<script type="module" src="../assets/js/learn-lab.js"></script>
+</body>
+</html>

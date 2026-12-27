@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>What your salary is worth, country by country | Parity</title>
+<meta name="description" content="Enter one salary and see what it is actually worth in 180 countries, ranked by price level, with the salary you would need there to buy the same life. Free, in the browser, World Bank data." />
+<meta name="theme-color" content="#0e1109" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230e1109'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f3a93a'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/learn.css" />
+<link rel="stylesheet" href="assets/css/compare.css" />
+<link rel="stylesheet" href="assets/css/reverse.css" />
+<link rel="stylesheet" href="assets/css/fonts-learn.css" />
+<link rel="stylesheet" href="assets/css/learn-skin.css" />
+</head>
+<body class="learn-body">
+
+<header class="wrap learn-nav">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+    Parity
+  </a>
+  <nav class="learn-links" aria-label="Site">
+    <a href="./">Calculator</a>
+    <a href="map.html">Map</a>
+    <a href="compare.html">Compare</a>
+    <a href="tools.html">Tools</a>
+    <a href="learn/">Learn</a>
+    <a href="learn/quiz.html">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="learn-hero">
+    <span class="chapter-tag">One salary &middot; <span data-country-count>180</span> countries</span>
+    <h1>What your salary is <em>worth elsewhere.</em></h1>
+    <p class="lede">Put in what you earn and where. Every country below is ranked by what that same salary buys once local prices are counted, and each row carries the salary you would need there to keep the life you have. The United States is the yardstick at 100.</p>
+  </section>
+
+  <section class="tool" data-reverse>
+    <header class="tool-head">
+      <h2>Your salary, in every country</h2>
+      <p>Prices are national, not city level, and they are the same World Bank factors the calculator uses. Rent inside a country, taxes and what an employer there actually pays are not in this.</p>
+    </header>
+
+    <div class="tool-grid">
+      <label class="field">
+        <span>Your salary now</span>
+        <input type="number" inputmode="numeric" min="0" step="1000" value="1200000" data-reverse-amount />
+      </label>
+      <label class="field">
+        <span>Where you earn it</span>
+        <select data-reverse-from></select>
+      </label>
+      <label class="field">
+        <span>Filter the list</span>
+        <input type="search" placeholder="Country name" data-reverse-filter />
+      </label>
+    </div>
+
+    <div class="answer" data-reverse-answer aria-live="polite"></div>
+
+    <div class="reverse-controls">
+      <label class="reverse-sort">
+        <span>Order</span>
+        <select data-reverse-sort>
+          <option value="cheap">Cheapest first</option>
+          <option value="dear">Dearest first</option>
+          <option value="name">A to Z</option>
+        </select>
+      </label>
+      <span class="tool-hint">Prices: World Bank PPP factors, the same year the calculator uses. Rates: the snapshot bundled with the site.</span>
+    </div>
+
+    <div class="reverse-table-wrap">
+      <table class="reverse-table">
+        <thead>
+          <tr>
+            <th scope="col">Country</th>
+            <th scope="col">Price level</th>
+            <th scope="col">You would need</th>
+            <th scope="col">Your salary buys</th>
+          </tr>
+        </thead>
+        <tbody data-reverse-rows></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tool-notes">
+    <h2>How to read the two number columns</h2>
+    <p><b>You would need</b> is the salary in that country&#8217;s own currency that buys the same basket your salary buys at home. It is a price comparison, not an offer: what an employer there pays is set by the local labour market.</p>
+    <p><b>Your salary buys</b> is the same salary carried across at the market exchange rate, then repriced at local prices. Anything above 1&times; means your money goes further there than where you earn it.</p>
+  </section>
+
+  <nav class="pager" aria-label="Learn">
+    <a class="next" href="compare.html">Compare two offers <span aria-hidden="true">&rarr;</span></a>
+  </nav>
+</main>
+
+<footer class="wrap learn-foot">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <a href="./">Back to the calculator</a>
+</footer>
+
+<script type="module" src="assets/js/reverse.js"></script>
+</body>
+</html>

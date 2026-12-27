@@ -1,467 +1,365 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parity Calculator</title>
-    <!-- Load Tailwind CSS from CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a427a; /* Tailwind slate-50 */
-            background-image: url('edenburg.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-
-        .main-container {
-            background-color: rgba(255, 255, 255, 0.9);
-        }
-
-        @media (min-width: 768px) {
-            .main-container {
-                background-color: rgb(255, 255, 255);
-            }
-        }
-        @keyframes float-up {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-20px); }
-        }
-
-        @keyframes float-down {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(20px); }
-        }
-
-        @keyframes float-left {
-            0%, 100% { transform: translateX(0); }
-            50%      { transform: translateX(-20px); }
-        }
-
-        @keyframes float-right {
-            0%, 100% { transform: translateX(0); }
-            50%      { transform: translateX(20px); }
-        }
-
-        @keyframes float-diag1 {
-            0%, 100% { transform: translate(0,0); }
-            50%      { transform: translate(20px,-20px); }
-        }
-
-        @keyframes float-diag2 {
-            0%, 100% { transform: translate(0,0); }
-            50%      { transform: translate(-20px,20px); }
-        }
-
-        /* Base floating */
-        .float-up    { animation: float-up 6s ease-in-out infinite; }
-        .float-down  { animation: float-down 6s ease-in-out infinite; }
-        .float-left  { animation: float-left 6s ease-in-out infinite; }
-        .float-right { animation: float-right 6s ease-in-out infinite; }
-        .float-diag1 { animation: float-diag1 6s ease-in-out infinite; }
-        .float-diag2 { animation: float-diag2 6s ease-in-out infinite; }
-
-        /* Staggered delays */
-        .delay-1 { animation-delay: 0s; }
-        .delay-2 { animation-delay: 0.5s; }
-        .delay-3 { animation-delay: 1s; }
-        .delay-4 { animation-delay: 1.5s; }
-        .delay-5 { animation-delay: 2s; }
-        .delay-6 { animation-delay: 2.5s; }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WyhX6v1Cr5nNWb6rcigzf6i9GSpCioKbeINptMzq+Ho='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.frankfurter.dev https://open.er-api.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<title>Parity: what your money actually buys | PPP calculator</title>
+<meta name="description" content="A purchasing power parity calculator with a currency converter built in. See what an amount is worth in another country at local prices, next to the market exchange rate, and how far apart the two are. Free, no key, World Bank and ECB data." />
+<link rel="canonical" href="https://parity-power.vercel.app/" />
+<meta name="theme-color" content="#080a0d" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Parity: what your money actually buys" />
+<meta property="og:description" content="PPP calculator with a currency converter. Same amount, two countries, the market rate and the real buying power side by side." />
+<meta property="og:url" content="https://parity-power.vercel.app/" />
+<meta property="og:image" content="https://parity-power.vercel.app/assets/img/tajmahal.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23080a0d'/%3E%3Cpath d='M12.5 3 6 13.2h4.4L9.6 21 17 10.4h-4.6L12.5 3z' fill='%23f7b955'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/fonts-site.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Parity",
+  "url": "https://parity-power.vercel.app/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Purchasing power parity calculator with a built-in currency converter, using World Bank PPP conversion factors and ECB reference rates."
+}
+</script>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col items-center justify-center p-4">
+<body>
 
-    <main class="main-container w-full max-w-5xl rounded-3xl shadow-xl p-8 sm:p-12 flex flex-col md:flex-row items-start justify-between">
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 1 4 13.4h5.6L8 23l8.5-12.4H11L12.5 1z"/></svg>
+        Parity
+      </a>
+      <div class="nav-links">
+        <a href="#calculator">Calculator</a>
+        <a href="#converter">Converter</a>
+        <a href="#data">Data</a>
+        <a href="map.html">Map</a>
+        <a href="compare.html">Compare</a>
+        <a href="tools.html">Tools</a>
+        <a href="learn/">Learn</a>
+      </div>
+    </nav>
 
-        <!-- Left side for content -->
-        <div class="w-full md:w-1/2 flex flex-col items-start text-left md:pr-8">
-            <!-- The PPP Logo -->
-            <div class="flex items-center space-x-1 mb-4 md:mb-8">
-                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900">Parity</h1>
-                <!-- Corrected SVG with more tilt, increased size, and reduced spacing -->
-                <svg class="w-14 h-14 sm:w-16 sm:h-16 text-yellow-500 transform rotate-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M11 0L0 12h6l-1 12 11-12h-6L11 0z"/>
-                </svg>
-            </div>
+    <div class="hero-copy">
+      <h1>What your money<br /><em>actually buys.</em></h1>
+      <p class="hero-sub">A converter gives you the exchange rate. Parity shows what the same money buys where you would spend it.</p>
+    </div>
+  </div>
+</header>
 
-            <p class="text-lg sm:text-xl text-slate-500 mb-8">
-                The simplest way to calculate Purchasing Power Parity.
-            </p>
+<main>
+  <div class="wrap calculator" id="calculator">
+    <div class="card calc-grid">
 
-            <!-- PPP Calculation UI -->
-            <div class="w-full">
-                <form id="ppp-form" class="space-y-6">
-                    <div>
-                        <label for="year" class="block text-sm font-medium text-slate-700">Data Year</label>
-                        <select id="year" name="year" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 transition duration-200 ease-in-out hover:border-indigo-400">
-                        </select>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                         <div>
-                            <label for="salary-currency" class="block text-sm font-medium text-slate-700">Salary Currency</label>
-                            <select id="salary-currency" name="salary-currency" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 transition duration-200 ease-in-out hover:border-indigo-400">
-                                <!-- Currencies will be populated here -->
-                            </select>
-                        </div>
-                        <div>
-                            <label for="salary" class="block text-sm font-medium text-slate-700">Annual Salary</label>
-                            <input type="number" id="salary" name="salary" required min="1" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 transition duration-200 ease-in-out hover:border-indigo-400" placeholder="e.g., 50000" />
-                        </div>
-                    </div>
-
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="from-country" class="block text-sm font-medium text-slate-700">From Country</label>
-                            <select id="from-country" name="from-country" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 transition duration-200 ease-in-out hover:border-indigo-400">
-                            </select>
-                        </div>
-                        <div>
-                            <label for="to-country" class="block text-sm font-medium text-slate-700">To Country</label>
-                            <select id="to-country" name="to-country" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 transition duration-200 ease-in-out hover:border-indigo-400">
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="flex space-x-4">
-                        <button type="submit" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out">
-                            Calculate
-                        </button>
-                        <button type="button" id="clear-btn" class="w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-slate-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-200 ease-in-out">
-                            Clear
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Loading and Error UI -->
-                <div id="loading" class="hidden mt-6 text-center text-slate-500">
-                    <div class="animate-spin inline-block w-8 h-8 border-4 border-b-transparent rounded-full border-indigo-500"></div>
-                    <p class="mt-2">Loading data...</p>
-                </div>
-                
-                <div id="error-div" class="hidden mt-6 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl relative transition-all duration-300 ease-in-out">
-                    <span id="error-message" class="block sm:inline"></span>
-                </div>
-
-                <!-- Results Section -->
-                <div id="results-div" class="hidden mt-6 bg-green-100 p-6 rounded-3xl shadow-md transition-all duration-300 ease-in-out">
-                    <h3 class="text-xl font-bold text-green-800 mb-2">Equivalent Purchasing Power:</h3>
-                    <p class="text-4xl font-extrabold text-green-600 mb-4" id="result-text"></p>
-                    <p class="text-sm text-green-700" id="result-info"></p>
-                </div>
-            </div>  
+      <form class="calc-form" id="ppp-form" novalidate>
+        <div>
+          <label for="ppp-amount">Amount</label>
+          <div class="amount-field">
+            <input id="ppp-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="amount-hint" />
+            <select id="ppp-currency" aria-label="Currency of the amount"></select>
+          </div>
+          <p class="hint" id="amount-hint">Earned or spent in the country below.</p>
         </div>
 
-        <!-- Right side for images -->
-        <div class="w-full md:w-1/2 mt-8 md:mt-0 md:pl-8 flex justify-center items-center">
-            <div class="grid grid-cols-2 gap-10">
-                <img src="  6404d3e0cc877f4ba6fa55d85b68a999.jpg" 
-                    alt="Taj Mahal"
-                    class="w-40 h-40 object-cover rounded-full drop-shadow-[0_8px_8px_rgba(0,0,0,0.8)] float-up delay-1" />
-
-                <img src="  Disneyland.jpg" 
-                    alt="Burj Khalifa"
-                    class="w-40 h-40 object-cover rounded-full drop-shadow-[0_8px_8px_rgba(0,0,0,0.8)] float-down delay-2" />
-
-                <img src="  60169a2295c4f68b8fe797d4d307bcaa.jpg" 
-                    alt="Eiffel Tower"
-                    class="w-40 h-40 object-cover rounded-full drop-shadow-[0_8px_8px_rgba(0,0,0,0.8)] float-up delay-3" />
-
-                <img src="  Burjkhalifa.jpg" 
-                    alt="Statue of Liberty"
-                    class="w-40 h-40 object-cover rounded-full drop-shadow-[0_8px_8px_rgba(0,0,0,0.8)] float-down delay-4" />
-
-                <img src="  Disneyland.jpg" 
-                    alt="Edenburg"
-                    class="w-40 h-40 object-cover rounded-full drop-shadow-[0_8px_8px_rgba(0,0,0,0.8)] float-up delay-5" />
-
-                <img src="  edenburg.jpg" 
-                    alt="Swiss Alps"
-                    class="w-40 h-40 object-cover rounded-full drop-shadow-[0_8px_8px_rgba(0,0,0,0.8)] float-down delay-6" />
+        <div class="field-row two">
+          <div class="picker" id="picker-from">
+            <span class="field-label" id="from-label">From</span>
+            <button type="button" class="picker-toggle" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="from-label">
+              <span class="picker-value">Select country</span>
+              <span class="picker-meta"></span>
+            </button>
+            <div class="picker-panel" hidden>
+              <input class="picker-search" type="search" placeholder="Search country" aria-label="Search country" autocomplete="off" />
+              <ul class="picker-list" role="listbox" aria-labelledby="from-label"></ul>
+              <p class="picker-empty" hidden>No match.</p>
             </div>
+          </div>
+
+          <button type="button" class="swap" id="swap-countries" title="Swap countries" aria-label="Swap countries">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 0 8h-1"/><path d="m17 20 4-4-4-4"/></svg>
+          </button>
+
+          <div class="picker" id="picker-to">
+            <span class="field-label" id="to-label">To</span>
+            <button type="button" class="picker-toggle" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="to-label">
+              <span class="picker-value">Select country</span>
+              <span class="picker-meta"></span>
+            </button>
+            <div class="picker-panel" hidden>
+              <input class="picker-search" type="search" placeholder="Search country" aria-label="Search country" autocomplete="off" />
+              <ul class="picker-list" role="listbox" aria-labelledby="to-label"></ul>
+              <p class="picker-empty" hidden>No match.</p>
+            </div>
+          </div>
         </div>
 
+        <div>
+          <label for="ppp-year">PPP data year</label>
+          <select id="ppp-year"></select>
+          <p class="hint" id="ppp-year-note" hidden>One country has no data for that year, so its most recent year is used and labelled below.</p>
+        </div>
 
-    </main>
+        <div class="presets">
+          <button type="button" class="preset" data-amount="100000" data-from="IND" data-to="USA">₹1,00,000 India to United States</button>
+          <button type="button" class="preset" data-amount="100000" data-from="USA" data-to="IND">$100,000 United States to India</button>
+          <button type="button" class="preset" data-amount="1800000" data-from="IND" data-to="GBR">₹18,00,000 India to United Kingdom</button>
+          <button type="button" class="preset" data-amount="60000" data-from="DEU" data-to="THA">€60,000 Germany to Thailand</button>
+          <button type="button" class="preset" data-amount="8000000" data-from="JPN" data-to="USA">¥8,000,000 Japan to United States</button>
+        </div>
+      </form>
 
-    <!-- The Calculator Script -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const form = document.getElementById('ppp-form');
-            const yearSelect = document.getElementById('year');
-            const salaryCurrencySelect = document.getElementById('salary-currency');
-            const fromCountrySelect = document.getElementById('from-country');
-            const toCountrySelect = document.getElementById('to-country');
-            const resultsDiv = document.getElementById('results-div');
-            const resultText = document.getElementById('result-text');
-            const resultInfo = document.getElementById('result-info');
-            const loadingDiv = document.getElementById('loading');
-            const errorDiv = document.getElementById('error-div');
-            const errorMessage = document.getElementById('error-message');
-            const clearBtn = document.getElementById('clear-btn');
-            
-            const API_KEY_EXCHANGE_RATE = 'YOUR_API_KEY_HERE'; // Replace with your key if using a different API
+      <div class="calc-result" id="ppp-result">
+        <p class="eyebrow">Purchasing power</p>
 
-            let pppData = {};
-            let exchangeRates = {};
+        <div class="result-pair">
+          <div class="pair">
+            <span class="pair-key">At the market rate</span>
+            <span class="pair-value num" id="market-value">—</span>
+            <span class="pair-sub">converted today</span>
+          </div>
+          <div class="pair is-hero">
+            <span class="pair-key">At purchasing power</span>
+            <span class="pair-value num" id="ppp-value">—</span>
+            <span class="pair-sub" id="ppp-value-label"></span>
+          </div>
+        </div>
 
-            // A manual mapping of countries to currency codes, as APIs don't always provide this
-            const countryToCurrencyMap = {
-                "Aruba": "AWG", "Afghanistan": "AFN", "Angola": "AOA", "Albania": "ALL", "Andorra": "EUR",
-                "United Arab Emirates": "AED", "Argentina": "ARS", "Armenia": "AMD", "American Samoa": "USD",
-                "Antigua and Barbuda": "XCD", "Australia": "AUD", "Austria": "EUR", "Azerbaijan": "AZN",
-                "Burundi": "BIF", "Belgium": "EUR", "Benin": "XOF", "Burkina Faso": "XOF", "Bangladesh": "BDT",
-                "Bulgaria": "BGN", "Bahrain": "BHD", "Bahamas, The": "BSD", "Bosnia and Herzegovina": "BAM",
-                "Belarus": "BYN", "Belize": "BZD", "Bermuda": "BMD", "Bolivia": "BOB", "Brazil": "BRL",
-                "Barbados": "BBD", "Brunei Darussalam": "BND", "Bhutan": "BTN", "Botswana": "BWP",
-                "Central African Republic": "XAF", "Canada": "CAD", "Switzerland": "CHF", "Chile": "CLP",
-                "China": "CNY", "Cote d'Ivoire": "XOF", "Cameroon": "XAF", "Congo, Dem. Rep.": "CDF",
-                "Congo, Rep.": "XAF", "Colombia": "COP", "Comoros": "KMF", "Cabo Verde": "CVE",
-                "Costa Rica": "CRC", "Cuba": "CUP", "Curacao": "ANG", "Cyprus": "EUR",
-                "Czechia": "CZK", "Germany": "EUR", "Djibouti": "DJF", "Dominica": "XCD",
-                "Denmark": "DKK", "Dominican Republic": "DOP", "Algeria": "DZD", "Ecuador": "USD",
-                "Egypt, Arab Rep.": "EGP", "Eritrea": "ERN", "Spain": "EUR", "Estonia": "EUR",
-                "Ethiopia": "ETB", "Finland": "EUR", "Fiji": "FJD", "France": "EUR",
-                "Micronesia, Fed. Sts.": "USD", "Gabon": "XAF", "United Kingdom": "GBP", "Georgia": "GEL",
-                "Ghana": "GHS", "Gibraltar": "GIP", "Guinea": "GNF", "Gambia, The": "GMD",
-                "Guinea-Bissau": "XOF", "Equatorial Guinea": "XAF", "Greece": "EUR", "Grenada": "XCD",
-                "Greenland": "DKK", "Guatemala": "GTQ", "Guam": "USD", "Guyana": "GYD",
-                "Hong Kong SAR, China": "HKD", "Honduras": "HNL", "Croatia": "EUR", "Haiti": "HTG",
-                "Hungary": "HUF", "Indonesia": "IDR", "Isle of Man": "GBP", "India": "INR",
-                "Ireland": "EUR", "Iran, Islamic Rep.": "IRR", "Iraq": "IQD", "Iceland": "ISK",
-                "Israel": "ILS", "Italy": "EUR", "Jamaica": "JMD", "Jordan": "JOD", "Japan": "JPY",
-                "Kazakhstan": "KZT", "Kenya": "KES", "Kyrgyz Republic": "KGS", "Cambodia": "KHR",
-                "Kiribati": "AUD", "St. Kitts and Nevis": "XCD", "Korea, Rep.": "KRW", "Kuwait": "KWD",
-                "Lao PDR": "LAK", "Lebanon": "LBP", "Liberia": "LRD", "Libya": "LYD",
-                "St. Lucia": "XCD", "Liechtenstein": "CHF", "Sri Lanka": "LKR", "Lesotho": "LSL",
-                "Lithuania": "EUR", "Luxembourg": "EUR", "Latvia": "EUR", "Macao SAR, China": "MOP",
-                "St. Martin (French part)": "EUR", "Morocco": "MAD", "Monaco": "EUR",
-                "Moldova": "MDL", "Madagascar": "MGA", "Maldives": "MVR", "Mexico": "MXN",
-                "Marshall Islands": "USD", "Mali": "XOF", "Malta": "EUR", "Montenegro": "EUR",
-                "Mongolia": "MNT", "Mozambique": "MZN", "Mauritius": "MUR", "Malawi": "MWK",
-                "Malaysia": "MYR", "Namibia": "NAD", "Niger": "XOF", "Nigeria": "NGN",
-                "Nicaragua": "NIO", "Netherlands": "EUR", "Norway": "NOK", "Nepal": "NPR",
-                "New Zealand": "NZD", "Oman": "OMR", "Pakistan": "PKR", "Panama": "PAB",
-                "Peru": "PEN", "Philippines": "PHP", "Palau": "USD", "Papua New Guinea": "PGK",
-                "Poland": "PLN", "Portugal": "EUR", "Paraguay": "PYG", "Qatar": "QAR",
-                "Kosovo": "EUR", "Romania": "RON", "Russian Federation": "RUB", "Rwanda": "RWF",
-                "Saudi Arabia": "SAR", "Solomon Islands": "SBD", "Seychelles": "SCR", "Sudan": "SDG",
-                "Sweden": "SEK", "Singapore": "SGD", "Slovenia": "EUR", "Slovak Republic": "EUR",
-                "Sierra Leone": "SLL", "Senegal": "XOF", "Somalia": "SOS", "South Sudan": "SSP",
-                "Sao Tome and Principe": "STN", "El Salvador": "USD", "Syrian Arab Republic": "SYP",
-                "Eswatini": "SZL", "Chad": "XAF", "Togo": "XOF", "Thailand": "THB",
-                "Tajikistan": "TJS", "Turkmenistan": "TMT", "Timor-Leste": "USD",
-                "Tonga": "TOP", "Trinidad and Tobago": "TTD", "Tunisia": "TND", "Turkiye": "TRY",
-                "Tuvalu": "AUD", "Tanzania": "TZS", "Uganda": "UGX", "Ukraine": "UAH",
-                "United States": "USD", "Uruguay": "UYU", "Uzbekistan": "UZS", "Vanuatu": "VUV",
-                "Venezuela, RB": "VES", "Vietnam": "VND", "Virgin Islands (U.S.)": "USD",
-                "Samoa": "WST", "Yemen, Rep.": "YER", "South Africa": "ZAR", "Zambia": "ZMW",
-                "Zimbabwe": "ZWL"
-            };
+        <span class="gap is-even" id="gap"></span>
+        <p class="statement" id="statement" aria-live="polite">Pick two countries to see what the money is worth.</p>
 
-            // Helper function for exponential backoff retry logic
-            const fetchWithRetry = async (url, options = {}, retries = 3, delay = 1000) => {
-                for (let i = 0; i < retries; i++) {
-                    try {
-                        const response = await fetch(url, options);
-                        if (!response.ok) {
-                            if (response.status === 429 && i < retries - 1) { // Too Many Requests
-                                await new Promise(res => setTimeout(res, delay));
-                                delay *= 2;
-                                continue;
-                            }
-                            throw new Error(`HTTP error! status: ${response.status}`);
-                        }
-                        return await response.json();
-                    } catch (error) {
-                        if (i === retries - 1) {
-                            throw error;
-                        }
-                        await new Promise(res => setTimeout(res, delay));
-                        delay *= 2;
-                    }
-                }
-            };
+        <div class="bars" aria-hidden="true">
+          <div class="bar bar-market">
+            <span>Market</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-market"></div></div>
+          </div>
+          <div class="bar bar-ppp">
+            <span>PPP</span>
+            <div class="bar-track"><div class="bar-fill" id="bar-ppp"></div></div>
+          </div>
+        </div>
 
-            const displayError = (message) => {
-                errorDiv.classList.remove('hidden');
-                errorMessage.textContent = message;
-                loadingDiv.classList.add('hidden');
-                resultsDiv.classList.add('hidden');
-            };
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-key">Market rate</span>
+            <span class="stat-val num" id="rate-market">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-key">PPP rate</span>
+            <span class="stat-val num" id="rate-ppp">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-key">Price level</span>
+            <span class="stat-val num" id="rate-level">—</span>
+          </div>
+        </div>
 
-            const populateYearSelect = () => {
-                const currentYear = new Date().getFullYear();
-                for (let i = currentYear; i >= 2018; i--) {
-                    const option = document.createElement('option');
-                    option.value = i;
-                    option.textContent = i;
-                    if (i === currentYear) {
-                        option.selected = true;
-                    }
-                    yearSelect.appendChild(option);
-                }
-                yearSelect.addEventListener('change', fetchPPPData);
-            };
+        <p class="note" id="level-sentence"></p>
+        <p class="note" id="conversion-note" hidden></p>
+        <p class="note" id="ppp-note"></p>
+        <p class="error-box" id="ppp-error" hidden></p>
+        <p class="error-box" id="boot-error" hidden></p>
+      </div>
+    </div>
 
-            const fetchPPPData = async () => {
-                loadingDiv.classList.remove('hidden');
-                errorDiv.classList.add('hidden');
-                resultsDiv.classList.add('hidden');
-                
-                const year = yearSelect.value;
-                const api_url = `https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPP?format=json&per_page=1000&date=${year}`;
+  </div>
 
-                try {
-                    const data = await fetchWithRetry(api_url);
-                    // Check if the returned data is an array and if the second element exists and is an array
-                    if (data && data[1] && Array.isArray(data[1])) {
-                        pppData = {}; // Clear old data
-                        data[1].forEach(item => {
-                            if (item.value && item.country.value) {
-                                pppData[item.country.value] = item.value;
-                            }
-                        });
-                        populateCountrySelects();
-                    } else {
-                        displayError('Failed to load PPP data for this year. Please try a different year.');
-                    }
-                } catch (error) {
-                    console.error('Error fetching PPP data:', error);
-                    displayError('Failed to fetch data from the World Bank. Please check your network connection.');
-                } finally {
-                    loadingDiv.classList.add('hidden');
-                }
-            };
+  <section class="wrap" aria-labelledby="places-title">
+    <div class="section-head">
+      <h2 id="places-title">Spend it somewhere</h2>
+      <p class="section-sub">Tap a place to see what your money does there.</p>
+    </div>
+    <div class="places">
+      <button type="button" class="place" data-country="IND">
+        <img src="assets/img/tajmahal.jpg" alt="Taj Mahal seen through a gateway at sunrise" loading="lazy" width="736" height="1288" />
+        <span class="place-caption"><span>Taj Mahal</span><span>India</span></span>
+      </button>
+      <button type="button" class="place" data-country="IND">
+        <img src="assets/img/amberfort.jpg" alt="Amber Fort above Jaipur, framed by a carved arch" loading="lazy" width="736" height="1288" />
+        <span class="place-caption"><span>Amber Fort</span><span>India</span></span>
+      </button>
+      <button type="button" class="place" data-country="ARE">
+        <img src="assets/img/burjkhalifa.jpg" alt="Burj Khalifa and the Dubai skyline at dusk" loading="lazy" width="736" height="920" />
+        <span class="place-caption"><span>Burj Khalifa</span><span>UAE</span></span>
+      </button>
+      <button type="button" class="place" data-country="FRA">
+        <img src="assets/img/disneyland.jpg" alt="Disneyland Paris castle under a golden sky" loading="lazy" width="600" height="900" />
+        <span class="place-caption"><span>Disneyland</span><span>France</span></span>
+      </button>
+      <button type="button" class="place" data-country="GBR">
+        <img src="assets/img/edinburgh.jpg" alt="Edinburgh Castle and the Royal Mile at dusk" loading="lazy" width="960" height="1196" />
+        <span class="place-caption"><span>Edinburgh</span><span>United Kingdom</span></span>
+      </button>
+    </div>
+  </section>
 
-            const populateCountrySelects = () => {
-                if (Object.keys(pppData).length === 0) {
-                    return; // Don't populate if there's no data
-                }
-                const countryNames = Object.keys(pppData).sort();
-                fromCountrySelect.innerHTML = '<option value="" disabled selected>Select a country</option>';
-                toCountrySelect.innerHTML = '<option value="" disabled selected>Select a country</option>';
+  <section class="wrap" id="converter" aria-labelledby="converter-title">
+    <div class="section-head">
+      <h2 id="converter-title">Currency converter</h2>
+      <p class="section-sub">Live reference rates. Use it when you only want the conversion, not the buying power.</p>
+    </div>
 
-                countryNames.forEach(country => {
-                    const optionFrom = document.createElement('option');
-                    optionFrom.value = country;
-                    optionFrom.textContent = country;
-                    fromCountrySelect.appendChild(optionFrom);
+    <div class="card converter">
+      <div class="conv-form">
+        <div>
+          <label for="fx-amount">Amount</label>
+          <input id="fx-amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="field-row two">
+          <div>
+            <label for="fx-from">From</label>
+            <select id="fx-from"></select>
+          </div>
+          <button type="button" class="swap" id="fx-swap" title="Swap currencies" aria-label="Swap currencies">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13a4 4 0 0 1 0 8h-1"/><path d="m17 20 4-4-4-4"/></svg>
+          </button>
+          <div>
+            <label for="fx-to">To</label>
+            <select id="fx-to"></select>
+          </div>
+        </div>
+      </div>
 
-                    const optionTo = document.createElement('option');
-                    optionTo.value = country;
-                    optionTo.textContent = country;
-                    toCountrySelect.appendChild(optionTo);
-                });
-            };
+      <div class="conv-out">
+        <p class="eyebrow">Converted</p>
+        <p id="fx-result" class="num">—</p>
+        <p class="statement" id="fx-rate"></p>
+        <div class="fx-meta">
+          <span id="fx-source"></span>
+        </div>
+        <div class="spark" id="fx-spark-wrap" hidden>
+          <div id="fx-spark"></div>
+          <p class="fx-change" id="fx-change"></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            const fetchExchangeRates = async () => {
-                try {
-                    const response = await fetchWithRetry('https://api.exchangerate-api.com/v4/latest/USD');
-                    exchangeRates = response.rates;
-                    populateCurrencySelect();
-                } catch (error) {
-                    console.error('Error fetching exchange rates:', error);
-                    displayError('Failed to load exchange rates. The calculator will only work with USD.');
-                }
-            };
+  <section class="wrap" aria-labelledby="rank-title">
+    <div class="section-head">
+      <h2 id="rank-title">Where money goes furthest</h2>
+      <p class="section-sub">Cost of living against the US dollar, from the same World Bank factors. 100% means prices match the United States.</p>
+    </div>
+    <div class="rank-grid">
+      <div class="card rank-card">
+        <h3>Cheapest</h3>
+        <ul class="rank-list" id="rank-cheap"></ul>
+      </div>
+      <div class="card rank-card">
+        <h3>Most expensive</h3>
+        <ul class="rank-list" id="rank-pricey"></ul>
+      </div>
+    </div>
+  </section>
 
-            const populateCurrencySelect = () => {
-                const currencies = Object.keys(exchangeRates).sort();
-                currencies.forEach(currency => {
-                    const option = document.createElement('option');
-                    option.value = currency;
-                    option.textContent = currency;
-                    salaryCurrencySelect.appendChild(option);
-                });
-                salaryCurrencySelect.value = 'USD';
-            };
+  <section class="wrap" aria-labelledby="how-title">
+    <div class="section-head">
+      <h2 id="how-title">How the two numbers differ</h2>
+    </div>
+    <div class="steps">
+      <div class="card step">
+        <h3>The market rate</h3>
+        <p>What a bank or card charges to move money. It follows capital flows, interest rates and trade, not the price of a haircut.</p>
+        <span class="mono" id="step-market">1 USD = 92.89 INR</span>
+      </div>
+      <div class="card step">
+        <h3>The PPP rate</h3>
+        <p>What prices say one dollar should buy. The World Bank prices a basket of household goods in every country and divides it by the US basket.</p>
+        <span class="mono" id="step-ppp">1 USD = 19.84 INR</span>
+      </div>
+      <div class="card step">
+        <h3>The gap</h3>
+        <p>Divide one by the other. When prices are lower in the country you are leaving, the market rate understates what your money is worth by that much.</p>
+        <span class="mono" id="step-gap">4.7× buying power</span>
+      </div>
+    </div>
+  </section>
 
-            const calculatePPP = (salary, currency, fromCountry, toCountry) => {
-                const fromPPP = pppData[fromCountry];
-                const toPPP = pppData[toCountry];
-                const toCountryCurrency = countryToCurrencyMap[toCountry];
+  <section class="wrap" id="data" aria-labelledby="data-title">
+    <div class="section-head">
+      <h2 id="data-title">Data</h2>
+      <p class="section-sub" id="data-stamp">Loaded from the World Bank and the European Central Bank.</p>
+    </div>
+    <div class="card data-card">
+      <table class="data-table">
+        <thead>
+          <tr><th scope="col">What</th><th scope="col">Source</th><th scope="col">Licence</th><th scope="col">Key</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PPP conversion factors</td>
+            <td><a href="https://data.worldbank.org/indicator/PA.NUS.PRVT.PP" target="_blank" rel="noopener">World Bank</a>, PA.NUS.PRVT.PP (private consumption), PA.NUS.PPP (GDP) where that is all a country reports</td>
+            <td>CC BY 4.0</td>
+            <td>None</td>
+          </tr>
+          <tr>
+            <td>Market exchange rates</td>
+            <td><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB reference rates</a> through <a href="https://frankfurter.dev/" target="_blank" rel="noopener">Frankfurter</a></td>
+            <td>ECB, free with attribution</td>
+            <td>None</td>
+          </tr>
+          <tr>
+            <td>Other currencies</td>
+            <td><a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener">exchangerate-api.com</a> free tier, for currencies the ECB does not publish</td>
+            <td>Attribution required</td>
+            <td>None</td>
+          </tr>
+          <tr>
+            <td>Countries and currencies</td>
+            <td><a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">world-countries</a></td>
+            <td>ODbL</td>
+            <td>None</td>
+          </tr>
+        </tbody>
+      </table>
 
-                if (!fromPPP || !toPPP) {
-                    displayError('Could not find PPP data for the selected countries.');
-                    return;
-                }
-                
-                if (!exchangeRates[currency]) {
-                     displayError(`Could not find exchange rate for the selected currency: ${currency}.`);
-                    return;
-                }
+      <p class="data-foot">
+        <span>PPP factors are yearly and ship with the page. Exchange rates are fetched in the browser and cached for 12 hours.</span>
+        <span id="rates-date"></span>
+      </p>
 
-                if (!toCountryCurrency || !exchangeRates[toCountryCurrency]) {
-                     displayError(`Could not find currency data for the destination country: ${toCountry}.`);
-                    return;
-                }
-                
-                // Convert initial salary to USD
-                const salaryInUSD = salary / exchangeRates[currency];
+      <div class="faq">
+        <details>
+          <summary>Why is the PPP number so different from the converter?</summary>
+          <p>Because the exchange rate is not a price list. Traded goods converge to one price worldwide, but rent, haircuts, transport and labour do not, and those are most of what you spend on. The PPP factor compares a household basket, so it reflects the prices you actually meet.</p>
+        </details>
+        <details>
+          <summary>How current is the data?</summary>
+          <p>PPP factors come from the World Bank and are annual. The latest year with near-complete coverage is selected by default, and each country shows the year it actually has. Exchange rates update every working day from the ECB, and the page keeps a 12 hour cache.</p>
+        </details>
+        <details>
+          <summary>What does the PPP rate mean?</summary>
+          <p>It is the rate that would make a basket of goods cost the same in both countries. If the market rate is 92.89 rupees to the dollar and the PPP rate is 19.84, prices in India are about a fifth of US prices, so a rupee stretches further at home.</p>
+        </details>
+        <details>
+          <summary>Which countries are covered?</summary>
+          <p>Every economy the World Bank publishes a conversion factor for, which is around 200. A handful of small states report on the GDP basis rather than private consumption, and that is marked in the note under the result.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
 
-                // Calculate equivalent salary in USD based on PPP
-                const equivalentSalaryInUSD = (salaryInUSD / fromPPP) * toPPP;
+<footer class="wrap">
+  <span>Parity. No account, no tracking, works offline once loaded, all data bundled.</span>
+  <span>All rights reserved PurchasePowerParity 2027</span>
+  <span><a href="https://github.com/yogitaranwa/ParityPower" target="_blank" rel="noopener">Source on GitHub</a></span>
+</footer>
 
-                // Convert the equivalent salary from USD to the destination country's currency
-                const finalEquivalentSalary = equivalentSalaryInUSD * exchangeRates[toCountryCurrency];
-                
-                // Format the final result
-                const formattedResult = finalEquivalentSalary.toLocaleString('en-US', {
-                    style: 'currency',
-                    currency: toCountryCurrency
-                });
+<noscript>
+  <div class="wrap"><p class="error-box">This calculator runs in the browser and needs JavaScript.</p></div>
+</noscript>
 
-                resultText.textContent = formattedResult;
-                resultInfo.textContent = `An annual salary of ${Number(salary).toLocaleString()} ${currency} in ${fromCountry} has a purchasing power equivalent to an annual salary of ${formattedResult} in ${toCountry}.`;
-
-                resultsDiv.classList.remove('hidden');
-                resultsDiv.scrollIntoView({ behavior: 'smooth' });
-            };
-
-            const clearForm = () => {
-                form.reset();
-                resultsDiv.classList.add('hidden');
-                errorDiv.classList.add('hidden');
-            };
-
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                errorDiv.classList.add('hidden');
-                resultsDiv.classList.add('hidden');
-                
-                const salary = document.getElementById('salary').value;
-                const currency = salaryCurrencySelect.value;
-                const fromCountry = fromCountrySelect.value;
-                const toCountry = toCountrySelect.value;
-
-                if (salary <= 0 || fromCountry === "" || toCountry === "" || currency === "") {
-                    displayError('Please enter a valid salary, select a currency, and select both countries.');
-                    return;
-                }
-
-                if (fromCountry === toCountry) {
-                    displayError('Please select two different countries.');
-                    return;
-                }
-
-                calculatePPP(salary, currency, fromCountry, toCountry);
-            });
-
-            clearBtn.addEventListener('click', clearForm);
-
-            // Initial data population
-            populateYearSelect();
-            fetchPPPData();
-            fetchExchangeRates();
-        });
-    </script>
+<script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
